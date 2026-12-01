@@ -1,0 +1,209 @@
+{
+  "review_date": "2026-12-01",
+  "purpose": "Predimplementačný audit dokumentácie A1, dôkazov výsledkov a požiadaviek Drone localisation. Implementácia A2 sa ešte nezačala.",
+  "sources": {
+    "student_repository": "https://github.com/Jagamacoding/LRS-URK",
+    "student_baseline_commit": "6f20ab2a5e558760fbbe32356b2dc26b4fdf74f4",
+    "teacher_repository": "https://github.com/KocurMaros/LRS-URK",
+    "teacher_commit": "3ae12cf9086f1cf3eb7f419b107fe487b98fc847",
+    "assignment_specification": "assignments/assignment2/localization.md",
+    "common_rules": ["assignments/assignment2/README.md", "assignments/README.md"],
+    "documentation_rules": "assignments/assignment1/04_documentation_and_defence.md",
+    "sensor_contract": "localization_sensor_sim/README.md"
+  },
+  "a1_documentation_review": {
+    "reviewed_documents": [
+      "src/lrs_assignment1/README.md",
+      "src/lrs_assignment1/docs/controller_design.md",
+      "src/lrs_assignment1/docs/validation.md",
+      "src/lrs_assignment1/docs/a11_validation.md",
+      "src/lrs_assignment1/recordings/README.md"
+    ],
+    "documentation_files_checked_for_relative_links": 5,
+    "missing_relative_link_targets": 0,
+    "recording_archives_checked": 5,
+    "recording_archives_containing_metadata_yaml": 5,
+    "final_flight_source_manifest": {
+      "file": "src/lrs_assignment1/docs/results/outdoor_final_source_manifest.json",
+      "files_checked": 16,
+      "source_hash_mismatches": 0
+    },
+    "style_to_follow": [
+      "README: závislosti, zostavenie, samostatné terminály, parametre, prerušenie a analýza záznamov.",
+      "Technický návrh: algoritmus, dôvody výberu, alternatívy, výhody a nevýhody, rámce, rovnice a parametre.",
+      "Dátový diagram a ROS diagram: témy, služby, uzly, callback skupiny a časovanie.",
+      "Protokol výsledkov: konkrétny beh, podmienky, číselné metriky a odkazy na JSON, grafy, logy a rosbag.",
+      "Známe obmedzenia a neúspešné pokusy uvádzať pravdivo; odlíšiť testy matematiky, mock a fyzikálnu simuláciu."
+    ]
+  },
+  "existing_evidence": {
+    "historical_a1_reports": {
+      "indoor_reports_complete_and_disarmed": 1,
+      "outdoor_reports_complete_and_disarmed": 4,
+      "final_outdoor_figure_tracking_rms_m": 0.08429011417552078,
+      "mock_scenarios_reported_passed": 11,
+      "scope": "Historické doklady boli skontrolované; úplné misie a 11 mock scenárov sa pri tomto audite znovu nespúšťali."
+    },
+    "current_jazzy_workspace": {
+      "a1_cpp_tests_passed": 2,
+      "teacher_sensor_package_tests_passed": 10,
+      "total_tests_passed": 12,
+      "scope": "Sú to 2 testy A1 a 10 testov učiteľskej infraštruktúry; nejde o testy vlastného filtra A2.",
+      "basic_flight_report": "baseline/a1-basic-report.json",
+      "basic_flight_analysis": "baseline/a1-basic-analysis.json",
+      "basic_flight_plot": "baseline/a1-basic-analysis.png",
+      "basic_flight_rosbag_archive": "baseline/a1-basic-bag.tar.gz",
+      "basic_mission_csv": "baseline/a1-basic.csv",
+      "basic_flight_result": "DONE, na zemi, motory vypnuté; približne 1,5 m vzlet, 1 m presun a návrat.",
+      "a1_source_changes_against_git_baseline": 0,
+      "sensor_smoke_seed": 42,
+      "sensor_smoke_result": "Správne rámce, konečné hodnoty, GPS 5 Hz, VO 30 Hz, IMU približne 100 Hz.",
+      "humble_build_verified": false,
+      "a2_sensor_characterisation_complete": false,
+      "a2_complete_flight_verified": false
+    },
+    "limits_to_preserve": [
+      "Metriky A1 porovnávajú MAVROS polohu s posledným setpointom; nemerajú presnosť vlastnej lokalizácie voči ground truth.",
+      "DONE dokazuje dokončenie stavového automatu, nie geometrický odstup od všetkých prekážok.",
+      "Plánovanie A1 používa infláciu 0,65 m; historický audit skutočného letu dokladá nulové prieniky pri 0,35 m.",
+      "Aktuálny krátky let potvrdzuje funkčný základ vo WSL, nie celé zadanie 1 ani splnenie zadania 2.",
+      "Simulačný čas a čas prijatia správ do rosbagu sa pri spomalenom WSL líšia."
+    ]
+  },
+  "assignment2_requirements": {
+    "topic": "Drone localisation",
+    "maximum_points": 10,
+    "deadline_in_specification": "Koniec 12. týždňa; v dodanom texte nie je konkrétny kalendárny dátum.",
+    "cumulative_scoring": true,
+    "state_order": ["x", "y", "z", "vx", "vy", "vz", "yaw", "gyro_bias"],
+    "public_sensor_defaults": {
+      "gps_rate_hz": 5,
+      "gps_position_standard_deviation_m": [0.6, 0.6, 0.9],
+      "gps_position_covariance_diagonal_m2": [0.36, 0.36, 0.81],
+      "vo_rate_hz": 30,
+      "vo_output_velocity_standard_deviation_mps": 0.03,
+      "vo_output_yaw_standard_deviation_rad": 0.0052359878,
+      "imu_rate_hz": 100,
+      "imu_yaw_rate_variance": 0.000016,
+      "gps_outlier_magnitude_range_m": [5, 8],
+      "required_gps_outage_s": 15,
+      "suggested_vo_outage_s": 3,
+      "note": "VO kovariancia výstupného šumu nepokrýva celý kumulovaný drift; Q a R treba zdôvodniť charakterizáciou."
+    },
+    "estimator_input_whitelist": ["/localization/gps", "/localization/vo", "/localization/imu"],
+    "sensor_message_types_and_valid_fields": {
+      "/localization/gps": "geometry_msgs/PoseWithCovarianceStamped; platná je ENU poloha a jej kovariancia, nie orientácia.",
+      "/localization/vo": "nav_msgs/Odometry; driftujúca pose/yaw vo vo_odom a lineárna twist v base_link.",
+      "/localization/imu": "sensor_msgs/Imu; platné sú angular_velocity.z a angular_velocity_covariance[8], orientácia a zrýchlenie sú neplatné."
+    },
+    "forbidden_feedback": [
+      "Ground truth a interné témy /localization/_* alebo Gazebo pose topics.",
+      "MAVROS lokálna/globálna poloha, odometria, orientácia, kompas a IMU výstupy.",
+      "Orientácia a lineárne zrýchlenie IMU; platný vstup je iba angular_velocity.z a jeho variancia."
+    ],
+    "implementation_limits": [
+      "Vlastná implementácia KF/EKF; nepoužiť robot_localization, hotový filter ani skopírovanú implementáciu.",
+      "Eigen v C++ a NumPy v Pythone sú povolené.",
+      "Rozšíriť vlastný controller A1, zachovať oddelenie od odhadu a neblokovať publikovanie setpointov.",
+      "Ground truth smie čítať len samostatný vyhodnocovací proces bez spätnej väzby do riadenia alebo filtra."
+    ],
+    "milestones": [
+      {
+        "id": "A2.1",
+        "points": 1.5,
+        "status": "pending",
+        "acceptance": [
+          "Odbery všetkých troch senzorov so sensor-data kompatibilným QoS.",
+          "Zachovať a používať simulačné časové značky správ; overiť frame_id a child_frame_id.",
+          "GPS v map, VO pose vo vo_odom, VO rýchlosť v base_link, IMU v base_link.",
+          "Záznam pokoja aj pohybu, frekvencie podľa časových značiek, GPS šum, VO drift a gyro bias pri nulovom otáčaní.",
+          "Druhý seed a opakovanie rovnakého seedu; rovnaký seed zadať Gazebu aj senzorovému uzlu."
+        ]
+      },
+      {
+        "id": "A2.2",
+        "points": 4.5,
+        "status": "pending",
+        "acceptance": [
+          "Presne osem stavov v predpísanom poradí; predikcia polohy konštantnou rýchlosťou.",
+          "Predikcia yaw z gyro Z po odčítaní odhadovaného biasu; bias sa musí odhadovať.",
+          "Predikovať aj opravovať kovarianciu P; zmysluplné a konfigurovateľné Q, R a P0.",
+          "Asynchrónne aktualizácie podľa časových značiek bez čakania na zhodu senzorov.",
+          "Bezpečne riešiť duplicity a oneskorené správy; yaw aj yaw inováciu konzistentne zabaliť.",
+          "Fúzovať GPS polohu a zdôvodnený výber VO polí, ktorý obmedzí všetky požadované letové stavy.",
+          "VO telesovú rýchlosť riešiť nelineárnym modelom s Jacobianom alebo zdokumentovanou lineárnou aproximáciou.",
+          "Inicializovať zo senzorov s primeranou neistotou; nekódovať pevne počiatočnú polohu ani skrytý bias.",
+          "Publikovať x, y, z a yaw s pomenovanou témou a rámcom; controller musí tento výstup spotrebovať.",
+          "Konečný stav aj kovariancia počas celého letu a vysvetliteľná pozorovateľnosť gyro biasu."
+        ]
+      },
+      {
+        "id": "A2.3",
+        "points": 2.0,
+        "status": "pending",
+        "acceptance": [
+          "Pokračovať počas 15-sekundového výpadku GPS aj krátkeho výpadku VO bez resetu alebo zamrznutia.",
+          "Odmietnuť GPS outlier konfigurovateľnou inovačnou bránou s očakávanou kovarianciou.",
+          "Po obnovení senzorov plynule pokračovať bez skoku na surové meranie alebo reštartu misie.",
+          "Logovať odmietnutia a prechody timeout/obnova; nezaplavovať log frekvenciou senzorov."
+        ]
+      },
+      {
+        "id": "A2.4",
+        "points": 2.0,
+        "status": "pending",
+        "acceptance": [
+          "Controller bez zakázaných MAVROS polohových, rýchlostných a orientačných odberov v lokalizačnom režime.",
+          "Prvú platnú odhadovanú polohu zachytiť ako počiatok; vzlet približne do 2 m.",
+          "Dva okruhy cez predpísané relatívne ENU body pri približne 0,5 m/s.",
+          "Počas stredného úseku 15-sekundový výpadok GPS bez manuálneho zásahu po štarte.",
+          "Návrat k počiatku a pristátie; celý beh aj na seede vybranom učiteľom."
+        ],
+        "route_relative_enu_xy": [[0, 0], [0, -4], [2.5, -4], [2.5, 0], [0, 0]],
+        "laps": 2,
+        "approximate_duration_seconds_in_specification": [60, 90]
+      }
+    ],
+    "deliverables": [
+      "ROS balíky zostaviteľné cez colcon na Humble aj Jazzy.",
+      "Vlastný odhad, jeho konfigurácia a launch súbory a integrácia riadenia.",
+      "README s témou a rámcom výstupu, Q, R, P0, bránou, inicializáciou a rovnicami.",
+      "Technický návrh s alternatívami a nevýhodami, spracovaním telesovej rýchlosti a diagramami.",
+      "Protokol meraní a dôkazy charakterizácie, outlieru, výpadkov a celého autonómneho letu.",
+      "Spustenie z čistého checkoutu a individuálne vysvetlenie celého riešenia pri obhajobe."
+    ]
+  },
+  "decisions_to_resolve_during_implementation": [
+    "Voľba VO meraní a KF aproximácia verzus EKF model; nepreberať VO driftujúcu polohu ako presnú absolútnu polohu.",
+    "Odovzdanie rýchlosti medzi odhadom a controllerom podľa deklarovaných rámcov; Odometry twist patrí do child_frame_id.",
+    "Konkrétna politika oneskorených udalostí; zhodný timestamp rôznych senzorov nie je duplikát toho istého merania.",
+    "Pri A2 offsetoch už v ENU znovu nepoužiť indoor rotáciu map_to_local_yaw z A1.",
+    "Odstrániť aj staré GPS/kompas/výška readiness a timeout závislosti, nielen vymeniť polohovú tému.",
+    "Pri pomalej simulácii uvádzať simulačné aj reálne trvanie výpadku; shell sleep 15 nemusí znamenať 15 s simulácie.",
+    "Nový evaluátor musí oddeliť chybu odhadu voči truth od chyby sledovania riadenia.",
+    "Hlavný návod a ROS launch musia fungovať mimo konkrétneho /home/lrs a Windows priečinka; miestne WSL pomôcky sú iba doplnok."
+  ],
+  "documentation_layout_for_a2": [
+    "README: závislosti, build, manuálny bring-up, launch, parametre, testy a prehrávanie.",
+    "Technický návrh: stav, model, rovnice, kovariancie, inicializácia, rámce, bias, gating a callback skupiny.",
+    "Protokol výsledkov: semeno, revízia zdrojov, časová os chýb, metriky po fázach a konkrétne dôkazy.",
+    "Prehľad záznamov: názov, seed, scenár, výsledok a návod na reprodukciu."
+  ],
+  "git_workflow": {
+    "working_branch": "assignment2",
+    "preserved_branches": ["main", "assignment1"],
+    "preserve_original_history_and_authors": true,
+    "push_after_each_coherent_verified_step": true,
+    "force_push_or_fabricated_history": false,
+    "planned_steps": [
+      "Príprava požiadaviek a dôkaz funkčného základu A1.",
+      "Odbery a charakterizácia senzorov s grafmi a dvoma seedmi.",
+      "Predikcia a GPS aktualizácia s matematickými testami.",
+      "VO, yaw a odhad biasu s vysvetlením modelu a replay testom.",
+      "Inovačná brána a výpadky s logmi a grafmi.",
+      "Napojenie controlleru a úplná predpísaná misia.",
+      "Čistý checkout, kontrola Humble/Jazzy a finálna dokumentácia."
+    ],
+    "commit_content": "Počas vývoja zapisovať skutočné overené kroky, súvisiaci návrh a doklady. Nerozdeľovať hotový celok spätne na predstieranú históriu."
+  }
+}

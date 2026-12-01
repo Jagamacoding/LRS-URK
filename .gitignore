@@ -33,3 +33,6 @@ replay_*/
 
 # Lokálny čistý klon používaný na overenie odovzdania
 /.submission-verification/
+
+# Teacher-provided package linked from the separate simulator repository
+/src/localization_sensor_sim

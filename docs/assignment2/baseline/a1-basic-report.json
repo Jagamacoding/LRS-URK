@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "run_directory": "/home/lrs/setup-logs/a1-basic-20261201-133300",
+  "stages": [
+    {
+      "stage": "SET_MODE",
+      "simulation_seconds": 23.627
+    },
+    {
+      "stage": "ARM",
+      "simulation_seconds": 23.642
+    },
+    {
+      "stage": "TAKEOFF",
+      "simulation_seconds": 25.038
+    },
+    {
+      "stage": "NAVIGATE",
+      "simulation_seconds": 30.341
+    },
+    {
+      "stage": "TASK",
+      "simulation_seconds": 33.877
+    },
+    {
+      "stage": "ALIGN",
+      "simulation_seconds": 33.895
+    },
+    {
+      "stage": "NAVIGATE",
+      "simulation_seconds": 37.121
+    },
+    {
+      "stage": "TASK",
+      "simulation_seconds": 40.539
+    },
+    {
+      "stage": "LAND",
+      "simulation_seconds": 40.554
+    },
+    {
+      "stage": "DONE",
+      "simulation_seconds": 53.052
+    }
+  ],
+  "simulation_duration_s": 33.053,
+  "ever_armed": true,
+  "final_armed": false,
+  "final_landed_state": 1,
+  "max_height_above_start_m": 1.5700000524520874,
+  "max_horizontal_distance_m": 0.9573421478272672,
+  "final_horizontal_return_error_m": 0.01113128662109375
+}

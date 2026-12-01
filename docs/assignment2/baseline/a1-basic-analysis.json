@@ -1,0 +1,175 @@
+{
+  "bag": "/home/lrs/setup-logs/a1-basic-20261201-133300/bag",
+  "duration_seconds": 77.571084735,
+  "complete": true,
+  "final_armed": false,
+  "final_mode": "LAND",
+  "state_sequence": [
+    {
+      "seconds": 5.333772947,
+      "stage": "SET_MODE"
+    },
+    {
+      "seconds": 5.371778098,
+      "stage": "ARM"
+    },
+    {
+      "seconds": 8.531623512,
+      "stage": "TAKEOFF"
+    },
+    {
+      "seconds": 20.931658105,
+      "stage": "NAVIGATE"
+    },
+    {
+      "seconds": 29.09150404,
+      "stage": "TASK"
+    },
+    {
+      "seconds": 29.132159663,
+      "stage": "ALIGN"
+    },
+    {
+      "seconds": 36.932279836,
+      "stage": "NAVIGATE"
+    },
+    {
+      "seconds": 45.091646879,
+      "stage": "TASK"
+    },
+    {
+      "seconds": 45.131492924,
+      "stage": "LAND"
+    },
+    {
+      "seconds": 74.411599147,
+      "stage": "DONE"
+    }
+  ],
+  "compass_pose_error_deg": {
+    "samples": 330,
+    "rms": 0.004764282279884648,
+    "max_abs": 0.00998434841766625,
+    "p95_abs": 0.009161980700710403
+  },
+  "max_height_above_first_pose_m": 1.5700000524520874,
+  "max_radius_from_first_pose_m": 0.9573421478272672,
+  "per_stage": {
+    "ALIGN": {
+      "position_error_m": {
+        "samples": 32,
+        "rms": 0.009066906116763444,
+        "max_abs": 0.011132240295410156,
+        "p95_abs": 0.011132240295410156
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 32,
+        "rms": 108.87903380106073,
+        "max_abs": 179.9736808394283,
+        "p95_abs": 176.23776859587872
+      }
+    },
+    "ARM": {
+      "position_error_m": {
+        "samples": 0
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 0
+      }
+    },
+    "DONE": {
+      "position_error_m": {
+        "samples": 14,
+        "rms": 1.5000413012786817,
+        "max_abs": 1.5000413012786817,
+        "p95_abs": 1.5000413012786817
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 14,
+        "rms": 0.08692895555427,
+        "max_abs": 0.08692895555427001,
+        "p95_abs": 0.08692895555427001
+      }
+    },
+    "LAND": {
+      "position_error_m": {
+        "samples": 125,
+        "rms": 0.7507477802624664,
+        "max_abs": 1.5000413012786817,
+        "p95_abs": 1.5000413012786817
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 125,
+        "rms": 0.3483889087014618,
+        "max_abs": 0.8103689320636805,
+        "p95_abs": 0.7057495585087613
+      }
+    },
+    "NAVIGATE": {
+      "position_error_m": {
+        "samples": 69,
+        "rms": 0.30933855101120844,
+        "max_abs": 0.4639909283384958,
+        "p95_abs": 0.45810630734327057
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 69,
+        "rms": 0.7835397949033496,
+        "max_abs": 1.3657862549907775,
+        "p95_abs": 1.3513499671610385
+      }
+    },
+    "SET_MODE": {
+      "position_error_m": {
+        "samples": 0
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 0
+      }
+    },
+    "TAKEOFF": {
+      "position_error_m": {
+        "samples": 20,
+        "rms": 0.49622575299243815,
+        "max_abs": 1.0999999940395355,
+        "p95_abs": 1.0144999906420709
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 20,
+        "rms": 0.006185512601679715,
+        "max_abs": 0.008374971000311924,
+        "p95_abs": 0.008223750386983829
+      }
+    },
+    "TASK": {
+      "position_error_m": {
+        "samples": 1,
+        "rms": 0.053690379086337475,
+        "max_abs": 0.053690379086337475,
+        "p95_abs": 0.053690379086337475
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 1,
+        "rms": 0.8313102920589397,
+        "max_abs": 0.8313102920589397,
+        "p95_abs": 0.8313102920589397
+      }
+    },
+    "WAIT": {
+      "position_error_m": {
+        "samples": 0
+      },
+      "yaw_tracking_error_deg": {
+        "samples": 0
+      }
+    }
+  },
+  "command_timing": {
+    "count": 725,
+    "median_hz": 25.00793970825813,
+    "largest_gap_seconds": 0.04522244199999648
+  },
+  "navigation_poi_error_outside_1m_deg": {
+    "samples": 0
+  }
+}

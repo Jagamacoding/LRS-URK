@@ -1,0 +1,4 @@
+x,y,z,precision,task
+13,7,1.5,hard,takeoff
+14,7,1.5,hard,-
+13,7,1.5,hard,land
