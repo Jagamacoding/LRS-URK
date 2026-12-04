@@ -46,7 +46,7 @@ Rozdiely dlhšie než 0,1 s rozdelíme na menšie kroky bez straty uplynutého �
 Model náhodného zrýchlenia používa pre každú os blok
 
 ```text
-Q[p,v] = qa [dt³/3  dt²/2; dt²/2  dt]
+Q[p,v] = qa [dt³/3  dt²/2; dt²/2  dt] + [qp dt  0; 0  0]
 Q[ψ,ψ] = variance(gyro) dt² + qψ dt + qb dt³/3
 Q[ψ,b] = Q[b,ψ] = −qb dt²/2
 Q[b,b] = qb dt
@@ -56,6 +56,15 @@ Procesné spektrálne hustoty sú v konfigurácii. Zvyšujú neistotu pri chýba
 meraniach a povoľujú skutočné zrýchlenie pri rozbehu a brzdení. Q nie je rovnaká
 konštantná matica pridávaná pri každom callbacku. P sa po každom kroku symetrizuje
 a kontroluje na konečné hodnoty a pozitívnu definitnosť Choleského rozkladom.
+
+Po prvých letoch používame `qa=0,01 m²/s³` pre všetky osi: v 0,1 s intervale
+dáva rýchlostnú neistotu približne 0,032 m/s. Pôvodných 0,25/0,16 spôsobovalo
+veľký nárast P počas straty VO a príliš silné korekcie hlučným GPS. `qp=0,0025
+m²/s` pridáva pozičný random walk pre nemodelovaný pomalý drift VO rýchlosti
+(5 cm smerodajnej odchýlky za sekundu). V oboch meracích záznamoch sme porovnali
+qa 0,25 / 0,04 / 0,01 s rovnakými výpadkami: qa 0,01 zmenšilo maximálny krok
+pri VO výpadku z približne 0,60/0,67 na 0,16/0,27 m, pri podobnej celkovej RMSE.
+Nie je to doplnkový bias stav ani znalosť skrytej chyby konkrétneho seedu.
 
 ## Aktualizácie
 

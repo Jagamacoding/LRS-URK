@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import json
+import hashlib
 import math
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import signal
 import socket
 import subprocess
 import time
+import yaml
 
 import rclpy
 from rclpy.node import Node
@@ -198,11 +200,25 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     print(f'Run: {output}', flush=True)
     processes, handles = [], []
+    wall_start = time.monotonic()
     experiment, passed = None, False
     manifest = dict(seed=args.seed, stationary_only=args.stationary_only, scenario=scenario,
                     source_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
                     git_status=subprocess.check_output(['git', 'status', '--short'], cwd=root, text=True),
                     started=datetime.datetime.now().astimezone().isoformat())
+    manifest['source_sha256'] = {
+        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in [root/'src/lrs_assignment1/src/mission_node.cpp',
+                     root/'src/lrs_localization/lrs_localization/filter.py',
+                     root/'src/lrs_localization/lrs_localization/estimator.py',
+                     root/'src/lrs_localization/lrs_localization/protocol.py',
+                     root/'src/lrs_localization/config/filter.yaml', Path(__file__).resolve()]}
+    manifest['filter_parameters'] = yaml.safe_load((root/'src/lrs_localization/config/filter.yaml').read_text())
+    manifest['ros_distro'] = os.environ.get('ROS_DISTRO')
+    manifest['external_revisions'] = {
+        name: subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=path, text=True).strip()
+        for name, path in [('teacher', teacher), ('ardupilot', ardupilot),
+                           ('ardupilot_gazebo', Path(os.environ.get('ARDUPILOT_GAZEBO_DIR', str(Path.home()/'ardupilot_gazebo'))))]}
 
     def start(name, command):
         handle = (output/f'{name}.log').open('w')
@@ -281,6 +297,8 @@ def main():
             experiment.destroy_node()
             rclpy.shutdown()
         manifest['passed'] = passed
+        manifest['ended'] = datetime.datetime.now().astimezone().isoformat()
+        manifest['wall_duration_seconds'] = time.monotonic()-wall_start
         (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     return 0 if passed else 1
 

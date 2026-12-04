@@ -5,6 +5,7 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
+import yaml
 import rosbag2_py
 from rclpy.serialization import deserialize_message
 from rosidl_runtime_py.utilities import get_message
@@ -16,13 +17,15 @@ def interval(text):
     return tuple(map(float, text.split(':')))
 
 
-def replay(bag, output, gps_outage=None, vo_outage=None, outlier=None):
+def replay(bag, output, gps_outage=None, vo_outage=None, outlier=None, params=None):
     reader = rosbag2_py.SequentialReader()
     reader.open(rosbag2_py.StorageOptions(uri=str(bag), storage_id=''), rosbag2_py.ConverterOptions('', ''))
     topics = {'/localization/'+kind: kind for kind in ['gps', 'vo', 'imu']}
     reader.set_filter(rosbag2_py.StorageFilter(topics=list(topics)))
     types = {t.name: get_message(t.type) for t in reader.get_all_topics_and_types() if t.name in topics}
-    fusion = Fusion(Settings())
+    values = yaml.safe_load(params.read_text())['localization_estimator']['ros__parameters'] if params else {}
+    values.pop('use_sim_time', None)
+    fusion = Fusion(Settings(**values))
     output.mkdir(parents=True, exist_ok=True)
     rows, last, injected = [], -1, False
 
@@ -68,5 +71,6 @@ if __name__ == '__main__':
     parser.add_argument('--gps-outage', type=interval)
     parser.add_argument('--vo-outage', type=interval)
     parser.add_argument('--gps-outlier', type=float)
+    parser.add_argument('--params', type=Path, help='Estimator ROS YAML; defaults use Settings')
     args = parser.parse_args()
-    replay(args.bag, args.output, args.gps_outage, args.vo_outage, args.gps_outlier)
+    replay(args.bag, args.output, args.gps_outage, args.vo_outage, args.gps_outlier, args.params)

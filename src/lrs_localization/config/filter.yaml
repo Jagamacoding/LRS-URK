@@ -1,8 +1,9 @@
 localization_estimator:
   ros__parameters:
     use_sim_time: true
-    acceleration_psd_xy: 0.25
-    acceleration_psd_z: 0.16
+    acceleration_psd_xy: 0.01
+    acceleration_psd_z: 0.01
+    position_psd: 0.0025
     yaw_psd: 0.00001
     bias_psd: 0.00000001
     gps_gate: 16.266236

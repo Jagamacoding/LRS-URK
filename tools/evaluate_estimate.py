@@ -26,10 +26,10 @@ def evaluate(bag, output):
                   maximum_step_m=float(np.max(np.linalg.norm(np.diff(xyz, axis=0), axis=1))))
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     for i, label in enumerate('xyz'):
-        axes[0, 0].plot(ts, error[:, i], label=label)
+        line = axes[0, 0].plot(ts, error[:, i], label=label)[0]
         bound = 2*np.sqrt(estimates['P_'+label])
-        axes[0, 0].plot(ts, bound, '--', lw=.5, alpha=.5)
-        axes[0, 0].plot(ts, -bound, '--', lw=.5, alpha=.5)
+        axes[0, 0].plot(ts, bound, '--', lw=.5, alpha=.5, color=line.get_color())
+        axes[0, 0].plot(ts, -bound, '--', lw=.5, alpha=.5, color=line.get_color())
     axes[0, 0].set(title='Position error and marginal ±2σ', xlabel='Simulation time [s]', ylabel='Error [m]')
     axes[0, 1].plot(ts, np.degrees(yaw_error))
     axes[0, 1].set(title='Yaw error', xlabel='Simulation time [s]', ylabel='Error [deg]')

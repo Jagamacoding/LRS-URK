@@ -8,8 +8,9 @@ from .protocol import wrap
 
 @dataclass
 class Settings:
-    acceleration_psd_xy: float = 0.25
-    acceleration_psd_z: float = 0.16
+    acceleration_psd_xy: float = 0.01
+    acceleration_psd_z: float = 0.01
+    position_psd: float = 0.0025
     yaw_psd: float = 1e-5
     bias_psd: float = 1e-8
     gps_gate: float = 16.266236  # chi-square(3), 99.9 percent
@@ -62,7 +63,7 @@ class Filter:
         Q = np.zeros((8, 8))
         s = self.settings
         for axis, spectral in enumerate([s.acceleration_psd_xy]*2 + [s.acceleration_psd_z]):
-            Q[axis, axis] = spectral*dt**3/3
+            Q[axis, axis] = spectral*dt**3/3 + s.position_psd*dt
             Q[axis, axis+3] = Q[axis+3, axis] = spectral*dt**2/2
             Q[axis+3, axis+3] = spectral*dt
         Q[6, 6] = gyro_variance*dt**2 + s.yaw_psd*dt + s.bias_psd*dt**3/3
