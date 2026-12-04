@@ -42,6 +42,21 @@ Tieto prvé dôkazy ostávajú zachované a nie sú označené ako meranie nesko
 
 ![Seed 73 live faults](results/mission73-faults/flight.png)
 
+## Overenie upravených neistôt
+
+Commit `b54edcff9f633e68b5231a6debf382ecb7a8c01c` znižuje qa a pridáva qp
+podľa [návrhu](design.md). [Úplný let seed 42 so všetkými poruchami](results/final-mission42-faults/)
+skončil DONE/disarmed, 80.020 sim s od vzletu, RMSE 0.253 m, maximálny krok
+odhadu 0.226 m, priemerná skutočná výška 1.758 m, maximum 1.962 m.
+Návrat má XY chybu 0.227 m voči skutočnému štartu. GPS 15.001 s, VO 3.001 s,
+outlier odmietnutý s NIS 43.690 > 16.266. Celý experiment trval 188.95 reálnych
+sekúnd vrátane predletového čakania a ukončovania.
+
+Vo vývojových záznamoch bol po DONE pri ukončovaní viditeľný KeyboardInterrupt
+estimatora: experiment posielal SIGINT celej skupine a `ros2 launch` ho poslal
+deťom znovu počas cleanup. Úprava signalizuje iba launch proces, ktorý signál
+distribuuje raz. Nejde o prerušenie počas letu; oprava sa overuje v čistom behu.
+
 ## Prehratie a interpretácia
 
 ```bash

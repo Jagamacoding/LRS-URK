@@ -27,6 +27,7 @@ class Experiment(Node):
     def __init__(self):
         super().__init__('localization_experiment', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.vehicle = State()
+        self.wall_started = time.monotonic()
         self.events = []
         self.state_sub = self.create_subscription(State, '/mavros/state', self.state_cb, qos_profile_sensor_data)
         self.events_pub = self.create_publisher(String, '/experiment/events', 10)
@@ -58,7 +59,8 @@ class Experiment(Node):
         self.vehicle = msg
 
     def event(self, phase, **data):
-        entry = dict(sim_time=self.now, phase=phase, **data)
+        entry = dict(sim_time=self.now, wall_elapsed_seconds=time.monotonic()-self.wall_started,
+                     phase=phase, **data)
         self.events.append(entry)
         self.events_pub.publish(String(data=json.dumps(entry)))
         print(json.dumps(entry), flush=True)
@@ -228,9 +230,14 @@ def main():
         processes.append((name, process))
         return process
 
-    def stop(process):
+    def stop(name, process):
         if process.poll() is None:
-            os.killpg(process.pid, signal.SIGINT)
+            if name in ['mission', 'sensors']:
+                # ros2 launch forwards SIGINT; signaling its whole group twice
+                # interrupts Python cleanup after an otherwise successful run.
+                process.send_signal(signal.SIGINT)
+            else:
+                os.killpg(process.pid, signal.SIGINT)
             try:
                 process.wait(timeout=10)
             except subprocess.TimeoutExpired:
@@ -289,8 +296,9 @@ def main():
             manifest['events'] = experiment.events
             manifest['final_armed'] = experiment.vehicle.armed
             manifest['last_sim_time'] = experiment.now
-        for _, process in reversed(processes):
-            stop(process)
+        for name, process in reversed(processes):
+            stop(name, process)
+        manifest['process_exit_codes'] = {name: process.returncode for name, process in processes}
         for handle in handles:
             handle.close()
         if experiment is not None:

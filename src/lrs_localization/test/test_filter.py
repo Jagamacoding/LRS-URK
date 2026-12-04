@@ -80,3 +80,29 @@ def test_asynchronous_order_duplicates_late_and_outages():
     assert np.all(np.isfinite(fusion.filter.P))
     assert np.linalg.eigvalsh(fusion.filter.P).min() > 0
     assert np.linalg.norm(fusion.filter.x[:3]-[1, 2, 0]) < .01
+
+
+def test_bounded_arrival_jitter_produces_same_result_as_stamp_order():
+    settings = Settings(initial_gps_samples=2)
+    measurements = []
+    for k in range(501):
+        t = k*.01
+        measurements.append(sample('imu', t, [.012]))
+        if k % 3 == 0:
+            measurements.append(sample('vo', t, [.2, 0, 0, 0]))
+        if k % 20 == 0:
+            measurements.append(sample('gps', t, [1+.2*t, 2, 0]))
+    priority = {'imu': 0, 'vo': 1, 'gps': 2}
+    ordered = sorted(measurements, key=lambda m: (m.stamp, priority[m.kind]))
+    reference, jittered = Fusion(settings), Fusion(settings)
+    rng = np.random.default_rng(2026)
+    arrivals = sorted([(m.stamp+rng.uniform(0, 20_000_000), i, m) for i, m in enumerate(ordered)])
+    for m in ordered:
+        reference.add(m)
+    for _, _, m in arrivals:
+        jittered.add(m)
+    reference.flush()
+    jittered.flush()
+    assert jittered.counts['late'] == 0
+    assert np.allclose(jittered.filter.x, reference.filter.x, atol=1e-12)
+    assert np.allclose(jittered.filter.P, reference.filter.P, atol=1e-12)

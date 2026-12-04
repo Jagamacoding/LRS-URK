@@ -61,7 +61,7 @@ Po prvých letoch používame `qa=0,01 m²/s³` pre všetky osi: v 0,1 s interva
 dáva rýchlostnú neistotu približne 0,032 m/s. Pôvodných 0,25/0,16 spôsobovalo
 veľký nárast P počas straty VO a príliš silné korekcie hlučným GPS. `qp=0,0025
 m²/s` pridáva pozičný random walk pre nemodelovaný pomalý drift VO rýchlosti
-(5 cm smerodajnej odchýlky za sekundu). V oboch meracích záznamoch sme porovnali
+(5 cm smerodajnej odchýlky v intervale 1 s). V oboch meracích záznamoch sme porovnali
 qa 0,25 / 0,04 / 0,01 s rovnakými výpadkami: qa 0,01 zmenšilo maximálny krok
 pri VO výpadku z približne 0,60/0,67 na 0,16/0,27 m, pri podobnej celkovej RMSE.
 Nie je to doplnkový bias stav ani znalosť skrytej chyby konkrétneho seedu.
