@@ -1,0 +1,53 @@
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-04-09-38-14-047167-DESKTOP-SVOA7S0-1531
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [1600]
+[INFO] [mission_node-2]: process started with pid [1601]
+[mission_node-2] [INFO] [1796373494.446538201] [mission_control]: Localization mode: feedback only own estimate + MAVROS state; two ENU laps
+[estimator-1] [INFO] [1796373494.749535674] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796373505.935692687] [localization_estimator]: Initialized from 15 GPS samples; position=[-7.22310651 12.96205656 -0.03291767]
+[estimator-1] [INFO] [1796373505.936770487] [localization_estimator]: gps: recovered/active
+[estimator-1] [INFO] [1796373505.937345687] [localization_estimator]: vo: recovered/active
+[mission_node-2] [INFO] [1796373505.937531787] [mission_control]: Origin from first valid estimate: -7.223 12.962 -0.033
+[estimator-1] [INFO] [1796373505.938435087] [localization_estimator]: imu: recovered/active
+[mission_node-2] [INFO] [1796373534.886893977] [mission_control]: Localization goal 0/8: ENU -7.22 12.96 1.97
+[mission_node-2] [INFO] [1796373534.886957677] [mission_control]: State: SET_MODE
+[mission_node-2] [INFO] [1796373534.926766376] [mission_control]: State: ARM
+[mission_node-2] [INFO] [1796373537.886744022] [mission_control]: State: TAKEOFF
+[mission_node-2] [INFO] [1796373548.086784236] [mission_control]: Localization goal 1/8: ENU -7.22 8.96 1.97
+[mission_node-2] [INFO] [1796373548.086897936] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373561.286901607] [mission_control]: Localization goal 2/8: ENU -4.72 8.96 1.97
+[mission_node-2] [INFO] [1796373561.287080107] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373570.126778855] [mission_control]: Localization goal 3/8: ENU -4.72 12.96 1.97
+[mission_node-2] [INFO] [1796373570.126861055] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373582.926836354] [mission_control]: Localization goal 4/8: ENU -7.22 12.96 1.97
+[mission_node-2] [INFO] [1796373582.926963054] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373591.486778353] [mission_control]: Localization goal 5/8: ENU -7.22 8.96 1.97
+[mission_node-2] [INFO] [1796373591.486922253] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373604.326785411] [mission_control]: Localization goal 6/8: ENU -4.72 8.96 1.97
+[mission_node-2] [INFO] [1796373604.326943411] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373612.726882511] [mission_control]: Localization goal 7/8: ENU -4.72 12.96 1.97
+[mission_node-2] [INFO] [1796373612.727014511] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373625.526833711] [mission_control]: Localization goal 8/8: ENU -7.22 12.96 1.97
+[mission_node-2] [INFO] [1796373625.527024111] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796373636.126848558] [mission_control]: State: LAND
+[mission_node-2] [INFO] [1796373655.366733589] [mission_control]: State: DONE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mission_node-2]: sending signal 'SIGINT' to process[mission_node-2]
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[mission_node-2] [INFO] [1796373660.571003271] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mission_node-2] [INFO] [1796373660.574524671] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[estimator-1] Traceback (most recent call last):
+[estimator-1]   File "/home/lrs/lrs_ws/install/lrs_localization/lib/lrs_localization/estimator", line 33, in <module>
+[estimator-1]     sys.exit(load_entry_point('lrs-localization==0.1.0', 'console_scripts', 'estimator')())
+[estimator-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[estimator-1]   File "/home/lrs/lrs_ws/install/lrs_localization/lib/python3.12/site-packages/lrs_localization/estimator.py", line 118, in main
+[estimator-1]     node.destroy_node()
+[estimator-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1958, in destroy_node
+[estimator-1]     self.destroy_subscription(self._subscriptions[0])
+[estimator-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1854, in destroy_subscription
+[estimator-1]     subscription.destroy()
+[estimator-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py", line 101, in destroy
+[estimator-1]     self.handle.destroy_when_not_in_use()
+[estimator-1] KeyboardInterrupt
+[ERROR] [estimator-1]: process has died [pid 1600, exit code -2, cmd '/home/lrs/lrs_ws/install/lrs_localization/lib/lrs_localization/estimator --ros-args --params-file /home/lrs/lrs_ws/install/lrs_localization/share/lrs_localization/config/filter.yaml'].
+[INFO] [mission_node-2]: process has finished cleanly [pid 1601]

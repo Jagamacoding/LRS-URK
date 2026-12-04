@@ -1,0 +1,208 @@
+{
+  "seed": 42,
+  "stationary_only": false,
+  "scenario": "mission",
+  "source_commit": "203ff927f9631fda537efbf57b99d4f24375303f",
+  "git_status": "",
+  "started": "2026-12-04T09:38:13.476820+01:00",
+  "events": [
+    {
+      "sim_time": 1.008,
+      "phase": "AUTONOMOUS_MISSION"
+    },
+    {
+      "sim_time": 22.874000000000002,
+      "phase": "GOAL",
+      "waypoint": 0,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -7.22311,
+        12.9621,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 22.875,
+      "phase": "MISSION_SET_MODE"
+    },
+    {
+      "sim_time": 22.902,
+      "phase": "MISSION_ARM"
+    },
+    {
+      "sim_time": 25.038,
+      "phase": "MISSION_TAKEOFF"
+    },
+    {
+      "sim_time": 32.037,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 32.037,
+      "phase": "GOAL",
+      "waypoint": 1,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -7.22311,
+        8.96206,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 41.231,
+      "phase": "GOAL",
+      "waypoint": 2,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -4.72311,
+        8.96206,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 41.231,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 47.252,
+      "phase": "GOAL",
+      "waypoint": 3,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -4.72311,
+        12.9621,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 47.253,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 56.344,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 56.344,
+      "phase": "GOAL",
+      "waypoint": 4,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -7.22311,
+        12.9621,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 62.456,
+      "phase": "GOAL",
+      "waypoint": 5,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -7.22311,
+        8.96206,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 62.457,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 71.595,
+      "phase": "GOAL",
+      "waypoint": 6,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -4.72311,
+        8.96206,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 71.596,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 77.60900000000001,
+      "phase": "GOAL",
+      "waypoint": 7,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -4.72311,
+        12.9621,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 77.60900000000001,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 86.77900000000001,
+      "phase": "GOAL",
+      "waypoint": 8,
+      "origin": [
+        -7.22311,
+        12.9621,
+        -0.0329177
+      ],
+      "target": [
+        -7.22311,
+        12.9621,
+        1.96708
+      ]
+    },
+    {
+      "sim_time": 86.77900000000001,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 92.85300000000001,
+      "phase": "MISSION_LAND"
+    },
+    {
+      "sim_time": 106.07600000000001,
+      "phase": "MISSION_DONE"
+    },
+    {
+      "sim_time": 106.07600000000001,
+      "phase": "DONE"
+    }
+  ],
+  "final_armed": false,
+  "last_sim_time": 107.07600000000001,
+  "passed": true
+}

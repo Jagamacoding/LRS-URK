@@ -1,0 +1,230 @@
+{
+  "seed": 73,
+  "stationary_only": false,
+  "scenario": "mission-faults",
+  "source_commit": "203ff927f9631fda537efbf57b99d4f24375303f",
+  "git_status": "?? tools/analyze_flight.py\n",
+  "started": "2026-12-04T09:41:26.081470+01:00",
+  "events": [
+    {
+      "sim_time": 1.0090000000000001,
+      "phase": "AUTONOMOUS_MISSION"
+    },
+    {
+      "sim_time": 22.873,
+      "phase": "GOAL",
+      "waypoint": 0,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -6.87395,
+        12.9235,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 22.874000000000002,
+      "phase": "MISSION_SET_MODE"
+    },
+    {
+      "sim_time": 22.895000000000003,
+      "phase": "MISSION_ARM"
+    },
+    {
+      "sim_time": 25.046000000000003,
+      "phase": "MISSION_TAKEOFF"
+    },
+    {
+      "sim_time": 31.978,
+      "phase": "GOAL",
+      "waypoint": 1,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -6.87395,
+        8.92345,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 31.978,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 41.035000000000004,
+      "phase": "GOAL",
+      "waypoint": 2,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -4.37395,
+        8.92345,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 41.035000000000004,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 42.035000000000004,
+      "phase": "GPS_OFF"
+    },
+    {
+      "sim_time": 47.194,
+      "phase": "GOAL",
+      "waypoint": 3,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -4.37395,
+        12.9235,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 47.194,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 56.199000000000005,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 56.199000000000005,
+      "phase": "GOAL",
+      "waypoint": 4,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -6.87395,
+        12.9235,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 57.036,
+      "phase": "GPS_ON",
+      "duration_sim_seconds": 15.000999999999998
+    },
+    {
+      "sim_time": 60.037000000000006,
+      "phase": "GPS_OUTLIER"
+    },
+    {
+      "sim_time": 62.246,
+      "phase": "GOAL",
+      "waypoint": 5,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -6.87395,
+        8.92345,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 62.24700000000001,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 65.037,
+      "phase": "VO_OFF"
+    },
+    {
+      "sim_time": 68.03800000000001,
+      "phase": "VO_ON",
+      "duration_sim_seconds": 3.0010000000000048
+    },
+    {
+      "sim_time": 71.135,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 71.135,
+      "phase": "GOAL",
+      "waypoint": 6,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -4.37395,
+        8.92345,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 77.539,
+      "phase": "GOAL",
+      "waypoint": 7,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -4.37395,
+        12.9235,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 77.539,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 86.75,
+      "phase": "GOAL",
+      "waypoint": 8,
+      "origin": [
+        -6.87395,
+        12.9235,
+        0.051343
+      ],
+      "target": [
+        -6.87395,
+        12.9235,
+        2.05134
+      ]
+    },
+    {
+      "sim_time": 86.75,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 92.732,
+      "phase": "MISSION_LAND"
+    },
+    {
+      "sim_time": 106.058,
+      "phase": "MISSION_DONE"
+    },
+    {
+      "sim_time": 106.058,
+      "phase": "DONE"
+    }
+  ],
+  "final_armed": false,
+  "last_sim_time": 107.058,
+  "passed": true
+}

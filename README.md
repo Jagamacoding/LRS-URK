@@ -1,4 +1,12 @@
-# LRS-URK — Zadanie 1
+# LRS-URK — Zadania 1 a 2
+
+**Zadanie 2 – Drone localisation:** [spustenie a výsledky](docs/assignment2/README.md),
+[návrh EKF a riadenia](docs/assignment2/design.md),
+[ROS balík](src/lrs_localization/README.md). Vlastný osemstavový filter fúzuje
+GPS, VO a gyro a rozširuje controller A1 režimom `localization`.
+Vývoj a záznamy A2 sú vo vetve `assignment2`; hotové A1 je zachované vo vetve `assignment1`.
+
+## Zadanie 1
 
 ROS 2 riešenie autonómnej misie dronu: spracovanie 3D mapy a plánovanie A* (A1.1),
 let podľa CSV v hangári (A1.2) a vonkajšia misia s GPS, štvorcom a osmičkou (A1.3).

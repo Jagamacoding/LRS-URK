@@ -10,8 +10,10 @@ Vývoj prebieha vo vetve `assignment2`; hotové A1 zostáva vo vetve `assignment
 - A1 krátky let a pristátie: [baseline](baseline/).
 - Charakterizácia: stojaci dron, vzlet, pohyb v štyroch smeroch, pristátie.
 - Vlastný EKF, 10 Python testov; pôvodné 2 C++ testy A1 prechádzajú.
-- Offline replay meraní seed 42 a 73 a umelých výpadkov. Živý let na odhade
-  a živé fault služby sa overujú v nasledujúcom míľniku; offline výsledok ich nenahrádza.
+- Offline replay meraní seed 42 a 73 a umelých výpadkov.
+- Úplné dva okruhy na vlastnom odhade, pristátie a odzbrojenie, seed 42.
+- Rovnaká misia pri seede 73 so živým GPS/VO výpadkom a GPS outlierom.
+  [Výsledky, grafy a záznamy](validation.md).
 
 | Meranie | Seed 42 | Seed 73 |
 |---|---:|---:|
@@ -58,5 +60,5 @@ Automatizácia ovláda iba cez MAVROS stav, služby a setpointy. Merací let pou
 Každý experiment začína s čerstvým SITL nastavením v novom priečinku a ukončuje
 vlastné procesy. `--gui` pridá okno Gazebo. `runs/` sa necommituje.
 
-Detailné rovnice, ROS schéma, finálne letové výsledky, čisté zostavenie
-a návod na obhajobu budú doplnené po overení riadenia.
+Rovnice a ROS schéma sú v [návrhu](design.md). Finálna kontrola nastavení,
+čisté zostavenie a návod na obhajobu ešte prebiehajú.
