@@ -20,12 +20,14 @@
 #include <mavros_msgs/srv/command_tol.hpp>
 #include <mavros_msgs/srv/message_interval.hpp>
 #include <nav_msgs/msg/path.hpp>
+#include <nav_msgs/msg/odometry.hpp>
 #include <chrono>
 #include <mutex>
 #include <memory>
 #include <iostream>
 #include <limits>
 #include <algorithm>
+#include <sstream>
 
 using mission::Vec;
 using namespace std::chrono_literals;
@@ -45,6 +47,7 @@ class MissionNode : public rclcpp::Node {
   rclcpp::Publisher<Target>::SharedPtr target_pub_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr stage_pub_;
   rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr path_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr progress_pub_;
   rclcpp::Client<Mode>::SharedPtr mode_client_;
   rclcpp::Client<Arm>::SharedPtr arm_client_;
   rclcpp::Client<Tol>::SharedPtr takeoff_client_;
@@ -71,6 +74,8 @@ class MissionNode : public rclcpp::Node {
   std::unique_ptr<mission::FlightPathGuard> flight_guard_;
   double hard_, soft_, pass_, settle_time_, speed_tolerance_, yaw_tolerance_, yaw_hold_, timeout_, omega_, amplitude_, altitude_, square_, fence_, max_altitude_, map_yaw_, navigation_speed_, max_tracking_error_, stage_timeout_, gps_settle_, compass_tolerance_;
   int min_satellites_, laps_;
+  bool localization_=false, origin_captured_=false;
+  double estimate_stamp_=-1e9, origin_stamp_=0, localization_kp_=1.2, localization_kd_=0.25, startup_wait_=20;
   static double clockSeconds() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
   }
@@ -244,6 +249,7 @@ class MissionNode : public rclcpp::Node {
   }
   void tick() {
     std::lock_guard<std::recursive_mutex> lock(mutex_);
+    if(localization_) { localizationTick(); return; }
     double t=clockSeconds();
     const double motion_time=now().seconds();
     double dt=previous_tick_>0?std::clamp(motion_time-previous_tick_,0.0,0.1):0.0; previous_tick_=motion_time;
@@ -393,9 +399,136 @@ class MissionNode : public rclcpp::Node {
         fix_.latitude,fix_.longitude,fix_.altitude,enu.x,enu.y,enu.z,reported.x,reported.y,relative_alt_,compass_,mission::compassYaw(compass_)*180/mission::pi,yaw_*180/mission::pi,mission::wrap(yaw_-mission::compassYaw(compass_))*180/mission::pi);
     }
   }
+  void localizationTarget() {
+    target_=waypoints_[waypoint_].position;
+    std::ostringstream text;
+    text<<"{\"sim_time\":"<<now().seconds()<<",\"waypoint\":"<<waypoint_
+        <<",\"origin\":["<<launch_.x<<","<<launch_.y<<","<<launch_.z
+        <<"],\"target\":["<<target_.x<<","<<target_.y<<","<<target_.z<<"]}";
+    std_msgs::msg::String progress; progress.data=text.str(); progress_pub_->publish(progress);
+    RCLCPP_INFO(get_logger(),"Localization goal %zu/8: ENU %.2f %.2f %.2f",waypoint_,target_.x,target_.y,target_.z);
+  }
+  void localizationNext() {
+    if(waypoint_==8) { publish_=false; stage(Stage::LAND,"LAND"); return; }
+    ++waypoint_; localizationTarget(); stage(Stage::NAVIGATE,"NAVIGATE");
+  }
+  void localizationTick() {
+    const double t=clockSeconds(), sim=now().seconds();
+    if(stage_==Stage::DONE || stage_==Stage::ABORT) return;
+    if(previous_tick_>0 && sim<previous_tick_) { stop("Simulation clock moved backwards",true); return; }
+    previous_tick_=sim;
+    const bool fresh=vehicle_.connected && t-state_at_<timeout_ && t-pose_at_<timeout_ &&
+      sim-estimate_stamp_>=0 && sim-estimate_stamp_<0.5;
+    if(stage_==Stage::IDLE) {
+      if(!fresh || !origin_captured_ || sim-origin_stamp_<startup_wait_) return;
+      if(vehicle_.armed) { stop("Localization start requires a disarmed vehicle",false); return; }
+      waypoints_.push_back({{launch_.x,launch_.y,launch_.z+altitude_},true,"takeoff"});
+      for(int lap=0;lap<2;++lap)
+        for(Vec offset:std::vector<Vec>{{0,-4,0},{2.5,-4,0},{2.5,0,0},{0,0,0}})
+          waypoints_.push_back({{launch_.x+offset.x,launch_.y+offset.y,launch_.z+altitude_},true,"-"});
+      nav_msgs::msg::Path path; path.header.frame_id="map"; path.header.stamp=now();
+      for(const auto &w:waypoints_) {
+        geometry_msgs::msg::PoseStamped p; p.header=path.header;
+        p.pose.position.x=w.position.x; p.pose.position.y=w.position.y; p.pose.position.z=w.position.z;
+        p.pose.orientation.w=1; path.poses.push_back(p);
+      }
+      path_pub_->publish(path); localizationTarget(); stage(Stage::SET_MODE,"SET_MODE");
+    }
+    if(!fresh) { stop("State or own localization estimate stale/disconnected",true); return; }
+    if(pending_ && t-last_request_>10) { stop("MAVROS service response timeout",true); return; }
+    if(t-entered_>stage_timeout_) { stop("Localization mission stage timed out",true); return; }
+    const bool flying=stage_==Stage::TAKEOFF || stage_==Stage::NAVIGATE;
+    if(flying && (!vehicle_.armed || vehicle_.mode!="GUIDED")) { stop("Pilot mode change or unexpected disarm",false); return; }
+    if(std::hypot(position_.x-launch_.x,position_.y-launch_.y)>fence_ || position_.z-launch_.z>max_altitude_) {
+      stop("Localization geofence exceeded",true); return;
+    }
+    switch(stage_) {
+      case Stage::SET_MODE:
+        if(vehicle_.mode=="GUIDED" && !pending_) stage(Stage::ARM,"ARM"); else setMode("GUIDED");
+        break;
+      case Stage::ARM:
+        if(vehicle_.mode!="GUIDED") { stop("Mode changed before arming",false); break; }
+        if(vehicle_.armed && !pending_) { takeoff_accepted_=false; stage(Stage::TAKEOFF,"TAKEOFF"); }
+        else arm(true);
+        break;
+      case Stage::TAKEOFF:
+        takeoff();
+        publish_=takeoff_accepted_ && position_.z>launch_.z+0.25;
+        if(publish_ && reached(hard_,true)) localizationNext();
+        break;
+      case Stage::NAVIGATE:
+        if(reached(hard_,true)) localizationNext();
+        break;
+      case Stage::LAND:
+        if(vehicle_.mode!="LAND") {
+          if(vehicle_.mode!="GUIDED") { stop("Pilot mode change while landing",false); break; }
+          setMode("LAND");
+        } else if(!vehicle_.armed && !pending_) stage(Stage::DONE,"DONE");
+        break;
+      default: break;
+    }
+    if(!publish_) return;
+    // Close the position loop on OUR estimate; only send ENU velocity/yaw rate.
+    // MAVROS converts these ROS ENU quantities for FRAME_LOCAL_NED.
+    Target msg; msg.header.stamp=now(); msg.header.frame_id="map";
+    msg.coordinate_frame=Target::FRAME_LOCAL_NED;
+    msg.type_mask=Target::IGNORE_PX|Target::IGNORE_PY|Target::IGNORE_PZ|
+      Target::IGNORE_AFX|Target::IGNORE_AFY|Target::IGNORE_AFZ|Target::IGNORE_YAW;
+    Vec v={localization_kp_*(target_.x-position_.x)-localization_kd_*velocity_.x,
+           localization_kp_*(target_.y-position_.y)-localization_kd_*velocity_.y,
+           localization_kp_*(target_.z-position_.z)-localization_kd_*velocity_.z};
+    double ratio=std::min(1.0,navigation_speed_/std::max(1e-9,std::hypot(v.x,v.y)));
+    msg.velocity.x=v.x*ratio; msg.velocity.y=v.y*ratio; msg.velocity.z=std::clamp(v.z,-0.4,0.4);
+    msg.yaw_rate=std::clamp(1.2*mission::wrap(target_yaw_-yaw_),-0.4,0.4);
+    target_pub_->publish(msg);
+  }
+  void initializeLocalization() {
+    // This branch returns before any A1 MAVROS navigation subscriptions exist.
+    hard_=positive("hard_tolerance",0.25); soft_=positive("soft_tolerance",0.4);
+    settle_time_=positive("settle_seconds",0.3); speed_tolerance_=positive("settle_speed",0.18);
+    navigation_speed_=positive("navigation_speed",0.5); altitude_=positive("altitude",2.0);
+    stage_timeout_=positive("stage_timeout",180.0); timeout_=positive("telemetry_timeout",3.0);
+    fence_=positive("geofence_radius",12.0); max_altitude_=positive("geofence_altitude",5.0);
+    startup_wait_=positive("startup_wait_seconds",20.0);
+    localization_kp_=positive("localization_kp",1.2); localization_kd_=positive("localization_kd",0.25);
+    telemetry_group_=create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    control_group_=create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    target_pub_=create_publisher<Target>("/mavros/setpoint_raw/local",10);
+    stage_pub_=create_publisher<std_msgs::msg::String>("~/state",rclcpp::QoS(1).transient_local());
+    progress_pub_=create_publisher<std_msgs::msg::String>("~/progress",rclcpp::QoS(10).transient_local());
+    path_pub_=create_publisher<nav_msgs::msg::Path>("~/planned_path",rclcpp::QoS(1).transient_local());
+    mode_client_=create_client<Mode>("/mavros/set_mode");
+    arm_client_=create_client<Arm>("/mavros/cmd/arming");
+    takeoff_client_=create_client<Tol>("/mavros/cmd/takeoff");
+    subscribe<mavros_msgs::msg::State>("/mavros/state",[this](const auto &m){vehicle_=m;state_at_=clockSeconds();});
+    const auto topic=declare_parameter<std::string>("estimate_topic","/localization/estimate");
+    subscribe<nav_msgs::msg::Odometry>(topic,[this](const auto &m){
+      if(m.header.frame_id!="map" || m.child_frame_id!="base_link") return;
+      const auto &p=m.pose.pose.position; const auto &q=m.pose.pose.orientation; const auto &v=m.twist.twist.linear;
+      const double norm=q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w;
+      if(!std::isfinite(p.x+p.y+p.z+v.x+v.y+v.z+norm) || std::abs(norm-1)>0.01) return;
+      const double stamp=rclcpp::Time(m.header.stamp).seconds();
+      if(stamp<=estimate_stamp_ || now().seconds()-stamp>0.5 || stamp>now().seconds()) return;
+      position_={p.x,p.y,p.z}; yaw_=std::atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z));
+      velocity_={std::cos(yaw_)*v.x-std::sin(yaw_)*v.y,std::sin(yaw_)*v.x+std::cos(yaw_)*v.y,v.z};
+      estimate_stamp_=stamp; pose_at_=clockSeconds();
+      if(!origin_captured_) {
+        launch_=position_; target_yaw_=yaw_; launch_relative_alt_=0;
+        origin_stamp_=now().seconds(); origin_captured_=true;
+        RCLCPP_INFO(get_logger(),"Origin from first valid estimate: %.3f %.3f %.3f",launch_.x,launch_.y,launch_.z);
+      }
+    });
+    abort_=create_service<std_srvs::srv::Trigger>("~/abort",[this](const std::shared_ptr<std_srvs::srv::Trigger::Request>,std::shared_ptr<std_srvs::srv::Trigger::Response> response){
+      std::lock_guard<std::recursive_mutex> lock(mutex_);stop("Operator abort",true);response->success=true;response->message="Setpoints stopped; LAND requested if in GUIDED";
+    });
+    entered_=clockSeconds(); timer_=create_wall_timer(40ms,[this]{tick();},control_group_);
+    RCLCPP_INFO(get_logger(),"Localization mode: feedback only own estimate + MAVROS state; two ENU laps");
+  }
 public:
   MissionNode():Node("mission_control") {
     const auto kind=declare_parameter<std::string>("mission_type","indoor");
+    localization_=kind=="localization";
+    if(localization_) { outdoor_=false; initializeLocalization(); return; }
     if(kind!="indoor" && kind!="outdoor") throw std::runtime_error("mission_type must be indoor or outdoor");
     outdoor_=kind=="outdoor";
     hard_=positive("hard_tolerance",0.18); soft_=positive("soft_tolerance",0.4); pass_=positive("path_tolerance",0.35);
