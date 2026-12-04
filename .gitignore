@@ -36,3 +36,6 @@ replay_*/
 
 # Teacher-provided package linked from the separate simulator repository
 /src/localization_sensor_sim
+
+# Raw experiment runs; publish selected reports and compressed evidence explicitly.
+/runs/

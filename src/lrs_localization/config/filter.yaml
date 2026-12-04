@@ -1,0 +1,16 @@
+localization_estimator:
+  ros__parameters:
+    use_sim_time: true
+    acceleration_psd_xy: 0.25
+    acceleration_psd_z: 0.16
+    yaw_psd: 0.00001
+    bias_psd: 0.00000001
+    gps_gate: 16.266236
+    vo_velocity_floor: 0.0036
+    vo_yaw_floor: 0.0001
+    initial_position_floor: 0.04
+    initial_velocity_variance: 0.25
+    initial_yaw_variance: 0.01
+    initial_bias_variance: 0.0025
+    initial_gps_samples: 15
+    reorder_seconds: 0.05

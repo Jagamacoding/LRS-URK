@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "stationary_only": true,
+  "scenario": "characterization",
+  "source_commit": "dc4c31e7a244f57317324315700e4bf3d3c063c2",
+  "git_status": " M .gitignore\n?? src/lrs_localization/\n?? tools/\n",
+  "started": "2026-12-04T09:32:09.763305+01:00",
+  "events": [
+    {
+      "sim_time": 1.008,
+      "phase": "STATIONARY"
+    },
+    {
+      "sim_time": 30.000000000000004,
+      "phase": "DONE"
+    }
+  ],
+  "final_armed": false,
+  "last_sim_time": 31.000000000000004,
+  "passed": true
+}

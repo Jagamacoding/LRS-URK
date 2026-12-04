@@ -1,0 +1,41 @@
+{
+  "bag": "runs/characterization-s42-20261204-092622/bag",
+  "settings": {
+    "acceleration_psd_xy": 0.25,
+    "acceleration_psd_z": 0.16,
+    "yaw_psd": 1e-05,
+    "bias_psd": 1e-08,
+    "gps_gate": 16.266236,
+    "vo_velocity_floor": 0.0036,
+    "vo_yaw_floor": 0.0001,
+    "initial_position_floor": 0.04,
+    "initial_velocity_variance": 0.25,
+    "initial_yaw_variance": 0.01,
+    "initial_bias_variance": 0.0025,
+    "initial_gps_samples": 15,
+    "reorder_seconds": 0.05
+  },
+  "counts": {
+    "duplicate": 0,
+    "late": 0,
+    "gps_accepted": 438,
+    "gps_rejected": 0,
+    "vo": 2629,
+    "imu": 9047
+  },
+  "rejected": [],
+  "final_state": [
+    -7.1129771174257375,
+    12.826602175283071,
+    0.1447005453445009,
+    0.04854948033234671,
+    -0.04124763364410144,
+    -0.007512615164872897,
+    1.500338568290407,
+    -0.01629044903330282
+  ],
+  "covariance_min_eigenvalue": 3.2118137273907624e-07,
+  "gps_outage": null,
+  "vo_outage": null,
+  "injected_outlier": null
+}

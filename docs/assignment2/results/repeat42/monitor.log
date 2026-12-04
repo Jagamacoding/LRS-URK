@@ -1,0 +1,20 @@
+[INFO] [1796373144.932985157] [localization_sensor_monitor]: {"gps": {"count": 25, "first": 10000000, "last": 4810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 4.999999999999999}, "vo": {"count": 150, "first": 10000000, "last": 4980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.97987927565392}, "imu": {"count": 500, "first": 1000000, "last": 4990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.02004409701343}}
+[INFO] [1796373151.527325454] [localization_sensor_monitor]: {"gps": {"count": 50, "first": 10000000, "last": 9810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 5.0}, "vo": {"count": 300, "first": 10000000, "last": 9980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.989969909729187}, "imu": {"count": 1000, "first": 1000000, "last": 9990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.01001101211331}}
+[INFO] [1796373157.960778200] [localization_sensor_monitor]: {"gps": {"count": 75, "first": 10000000, "last": 14810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 5.0}, "vo": {"count": 450, "first": 10000000, "last": 14980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.993319973279892}, "imu": {"count": 1500, "first": 1000000, "last": 14990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.00667155914337}}
+[INFO] [1796373164.409752207] [localization_sensor_monitor]: {"gps": {"count": 100, "first": 10000000, "last": 19810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 5.0}, "vo": {"count": 600, "first": 10000000, "last": 19980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.994992488733097}, "imu": {"count": 2000, "first": 1000000, "last": 19990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.00500275151333}}
+[INFO] [1796373170.838273380] [localization_sensor_monitor]: {"gps": {"count": 125, "first": 10000000, "last": 24810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 5.0}, "vo": {"count": 750, "first": 10000000, "last": 24980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.99599519423308}, "imu": {"count": 2500, "first": 1000000, "last": 24990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.00400176077474}}
+[INFO] [1796373177.263206108] [localization_sensor_monitor]: {"gps": {"count": 150, "first": 10000000, "last": 29810000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 5.0}, "vo": {"count": 900, "first": 10000000, "last": 29980000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 29.99666332999666}, "imu": {"count": 3000, "first": 1000000, "last": 29990000000, "invalid": 0, "nonincreasing": 0, "rate_hz": 100.00333455600386}}
+Traceback (most recent call last):
+  File "/home/lrs/lrs_ws/install/lrs_localization/lib/lrs_localization/sensor_monitor", line 33, in <module>
+    sys.exit(load_entry_point('lrs-localization', 'console_scripts', 'sensor_monitor')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lrs/lrs_ws/build/lrs_localization/lrs_localization/monitor.py", line 62, in main
+    rclpy.shutdown()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+    context.shutdown()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[ros2run]: Process exited with failure 1
