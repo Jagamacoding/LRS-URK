@@ -57,6 +57,54 @@ estimatora: experiment posielal SIGINT celej skupine a `ros2 launch` ho poslal
 deťom znovu počas cleanup. Úprava signalizuje iba launch proces, ktorý signál
 distribuuje raz. Nejde o prerušenie počas letu; oprava sa overuje v čistom behu.
 
+## Neúspešný GUI pokus a zistená príčina
+
+[GUI seed 123, commit 9dcd305](results/gui123-abort/) sa pri 46.967 sim s
+bezpečne prerušil a automaticky pristál. Nebol započítaný medzi úspešné misie.
+V bagu je odhad bez medzery dlhšej než 0.024 sim s, IMU bez medzery nad 0.014 s,
+žiadny neplatný stav ani covariance a stále približne 50 ms oneskorenie odhadu.
+MAVROS state však prichádza raz za simulačnú sekundu: jeho maximálna medzera
+bola 1.007 sim s. GUI počas tejto časti bežalo približne 0.39× reálnej rýchlosti
+a 3 reálne sekundy sa ukázali ako príliš krátky watchdog pre zdravý heartbeat.
+
+Oprava používa na vek MAVROS state simulačný čas jeho prijatia, zatiaľ čo
+watchdog bez akéhokoľvek prijatia odhadu ostáva na reálnom čase. Pri skutočnom
+zastavení celej pipeline preto controller ďalej môže požiadať LAND. Chybový log
+už vypisuje jednotlivé veky, aby sa podobná situácia dala rozlíšiť priamo.
+V tomto pokuse sa zároveň potvrdilo čisté ukončenie oboch vlastných uzlov po
+oprave duplicitného SIGINT; `process_exit_codes.mission=0`.
+
+## Zostavenie a testy v dvoch ROS distribúciách
+
+Z GitHubu boli stiahnuté čisté checkouty vetvy `assignment2`. Protokoly
+[Jazzy](results/build-jazzy/verification.json) a
+[Humble](results/build-humble/verification.json) uvádzajú presný commit,
+prázdny Git status, verzie, príkazy aj návratové kódy.
+
+| Prostredie | Overené |
+|---|---|
+| Ubuntu 24.04 / Jazzy / Python 3.12 / NumPy 1.26 | čerstvé zostavenie 3 balíkov so symlink install; 23 testov: 11 vlastný Python, 2 A1 C++, 10 učiteľské senzory |
+| Ubuntu 22.04 / Humble / Python 3.10 / NumPy 2.2 | zostavenie oboch vlastných balíkov; 13 testov: 11 vlastný Python, 2 A1 C++ |
+
+Na už existujúcom Humble bol globálny pip pytest 9 nekompatibilný s jeho
+`launch_testing` pluginom a setuptools nerozpoznal `tests_require`. Pôvodne
+colcon spustil len C++ testy. Správne overenie používa oddelené prostredie
+s pytest 7.4.4 a setuptools 68.2.2, bez zmeny globálnych pip závislostí
+iných projektov:
+
+```bash
+python3 -m venv --system-site-packages "$HOME/lrs_verify_env"
+source "$HOME/lrs_verify_env/bin/activate"
+python -m pip install pytest==7.4.4 setuptools==68.2.2
+source /opt/ros/humble/setup.bash
+# Z koreňa vlastného workspace:
+python tools/verify_checkout.py --output runs/verification
+```
+
+Pri Jazzy: `python3 tools/verify_checkout.py --output runs/verification --sensors --symlink-install`.
+Výsledky sú zvlášť pre obidva systémy; plný Gazebo/ArduPilot let je overovaný
+na Jazzy. Humble GUI/ros_gz runtime týmto build testom nie je deklarovaný ako overený.
+
 ## Prehratie a interpretácia
 
 ```bash

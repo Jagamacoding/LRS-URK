@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-04-10-00-02-981157-DESKTOP-SVOA7S0-529
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [615]
+[INFO] [mission_node-2]: process started with pid [616]
+[mission_node-2] [INFO] [1796374803.444359435] [mission_control]: Localization mode: feedback only own estimate + MAVROS state; two ENU laps
+[estimator-1] [INFO] [1796374803.847875728] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796374821.982202396] [localization_estimator]: Initialized from 15 GPS samples; position=[-6.61831704 12.88161616  0.06463081]
+[mission_node-2] [INFO] [1796374821.985007395] [mission_control]: Origin from first valid estimate: -6.618 12.882 0.065
+[estimator-1] [INFO] [1796374821.985901895] [localization_estimator]: gps: recovered/active
+[estimator-1] [INFO] [1796374821.992418595] [localization_estimator]: vo: recovered/active
+[estimator-1] [INFO] [1796374821.993796095] [localization_estimator]: imu: recovered/active
+[mission_node-2] [INFO] [1796374870.524927566] [mission_control]: Localization goal 0/8: ENU -6.62 12.88 2.06
+[mission_node-2] [INFO] [1796374870.525101966] [mission_control]: State: SET_MODE
+[mission_node-2] [INFO] [1796374870.564778856] [mission_control]: State: ARM
+[mission_node-2] [INFO] [1796374873.124884259] [mission_control]: State: TAKEOFF
+[mission_node-2] [INFO] [1796374892.604606278] [mission_control]: Localization goal 1/8: ENU -6.62 8.88 2.06
+[mission_node-2] [INFO] [1796374892.604700078] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796374914.004659341] [mission_control]: Localization goal 2/8: ENU -4.12 8.88 2.06
+[mission_node-2] [INFO] [1796374914.004861041] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796374919.703945927] [localization_estimator]: gps: timeout; predicting without updates
+[mission_node-2] [INFO] [1796374927.725491328] [mission_control]: State: ABORT
+[mission_node-2] [ERROR] [1796374927.725620828] [mission_control]: State or own localization estimate stale/disconnected
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mission_node-2]: sending signal 'SIGINT' to process[mission_node-2]
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[mission_node-2] [INFO] [1796374963.062344623] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [mission_node-2]: process has finished cleanly [pid 616]
+[INFO] [estimator-1]: process has finished cleanly [pid 615]

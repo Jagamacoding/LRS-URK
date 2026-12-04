@@ -76,6 +76,7 @@ class MissionNode : public rclcpp::Node {
   int min_satellites_, laps_;
   bool localization_=false, origin_captured_=false;
   double estimate_stamp_=-1e9, origin_stamp_=0, localization_kp_=1.2, localization_kd_=0.25, startup_wait_=20;
+  double localization_state_sim_at_=-1e9;
   static double clockSeconds() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
   }
@@ -417,7 +418,10 @@ class MissionNode : public rclcpp::Node {
     if(stage_==Stage::DONE || stage_==Stage::ABORT) return;
     if(previous_tick_>0 && sim<previous_tick_) { stop("Simulation clock moved backwards",true); return; }
     previous_tick_=sim;
-    const bool fresh=vehicle_.connected && t-state_at_<timeout_ && t-pose_at_<timeout_ &&
+    // FCU heartbeat is emitted in simulation time. At GUI RTF < 1, a healthy
+    // 1 Hz heartbeat can take >3 wall seconds; do not confuse that with loss.
+    const bool fresh=vehicle_.connected && sim-localization_state_sim_at_>=0 &&
+      sim-localization_state_sim_at_<timeout_ && t-pose_at_<timeout_ &&
       sim-estimate_stamp_>=0 && sim-estimate_stamp_<0.5;
     if(stage_==Stage::IDLE) {
       if(!fresh || !origin_captured_ || sim-origin_stamp_<startup_wait_) return;
@@ -434,7 +438,11 @@ class MissionNode : public rclcpp::Node {
       }
       path_pub_->publish(path); localizationTarget(); stage(Stage::SET_MODE,"SET_MODE");
     }
-    if(!fresh) { stop("State or own localization estimate stale/disconnected",true); return; }
+    if(!fresh) {
+      RCLCPP_ERROR(get_logger(),"Freshness: connected=%d state_age_sim=%.3f estimate_age_sim=%.3f estimate_receipt_age_wall=%.3f",
+                   vehicle_.connected,sim-localization_state_sim_at_,sim-estimate_stamp_,t-pose_at_);
+      stop("State or own localization estimate stale/disconnected",true); return;
+    }
     if(pending_ && t-last_request_>10) { stop("MAVROS service response timeout",true); return; }
     if(t-entered_>stage_timeout_) { stop("Localization mission stage timed out",true); return; }
     const bool flying=stage_==Stage::TAKEOFF || stage_==Stage::NAVIGATE;
@@ -500,7 +508,9 @@ class MissionNode : public rclcpp::Node {
     mode_client_=create_client<Mode>("/mavros/set_mode");
     arm_client_=create_client<Arm>("/mavros/cmd/arming");
     takeoff_client_=create_client<Tol>("/mavros/cmd/takeoff");
-    subscribe<mavros_msgs::msg::State>("/mavros/state",[this](const auto &m){vehicle_=m;state_at_=clockSeconds();});
+    subscribe<mavros_msgs::msg::State>("/mavros/state",[this](const auto &m){
+      vehicle_=m;state_at_=clockSeconds();localization_state_sim_at_=now().seconds();
+    });
     const auto topic=declare_parameter<std::string>("estimate_topic","/localization/estimate");
     subscribe<nav_msgs::msg::Odometry>(topic,[this](const auto &m){
       if(m.header.frame_id!="map" || m.child_frame_id!="base_link") return;

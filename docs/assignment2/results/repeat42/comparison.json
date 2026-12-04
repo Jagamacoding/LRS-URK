@@ -1,0 +1,35 @@
+{
+  "first": "runs/characterization-s42-20261204-092622/bag",
+  "second": "runs/characterization-s42-20261204-093209/bag",
+  "before_sim_seconds": 24.0,
+  "fields": "GPS xyz/R; VO body velocity/yaw/R; IMU Z/variance; header stamps and validated frames",
+  "first_fingerprints": {
+    "gps": {
+      "count": 120,
+      "sha256": "11522273a0981e8dbb764f49955da70eab53048ccf81f279ba291e2288a0c239"
+    },
+    "vo": {
+      "count": 720,
+      "sha256": "6415d2adc2419491a68a9b2bf6b89b7159a863a98cc9586e66671b5d6fe205ae"
+    },
+    "imu": {
+      "count": 2399,
+      "sha256": "56a6459d2d6b8a4ec5e0791039e563d9a1bed301187aed8a3ed70a0e1e86415d"
+    }
+  },
+  "second_fingerprints": {
+    "gps": {
+      "count": 120,
+      "sha256": "11522273a0981e8dbb764f49955da70eab53048ccf81f279ba291e2288a0c239"
+    },
+    "vo": {
+      "count": 720,
+      "sha256": "6415d2adc2419491a68a9b2bf6b89b7159a863a98cc9586e66671b5d6fe205ae"
+    },
+    "imu": {
+      "count": 2399,
+      "sha256": "56a6459d2d6b8a4ec5e0791039e563d9a1bed301187aed8a3ed70a0e1e86415d"
+    }
+  },
+  "bitwise_equal": true
+}

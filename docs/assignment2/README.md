@@ -12,7 +12,9 @@ Netreba meniť dual boot ani inštalovať ďalší systém.
 
 ```powershell
 # PowerShell: celý let vrátane troch porúch, viditeľné Gazebo
-& '\\wsl.localhost\LRS\home\lrs\lrs_ws\tools\Run-A2.ps1' -Seed 42
+# Lokálna kópia: Windows môže nepodpísaný skript priamo z WSL sieťovej cesty blokovať.
+Copy-Item '\\wsl.localhost\LRS\home\lrs\lrs_ws\tools\Run-A2.ps1' "$env:TEMP\Run-LRS-A2.ps1"
+& "$env:TEMP\Run-LRS-A2.ps1" -Seed 42
 # Bez okna / bez fault experimentu:
 # ... -Seed 73 -Headless
 # ... -Seed 123 -NoFaults
@@ -193,6 +195,8 @@ Pri opakovaní seedu 42 sú všetky prijaté GPS (120), VO (720) a IMU (2399)
 správy vrátane značiek pred 24. simulačnou sekundou **bitovo zhodné v načítaných
 číselných poliach**. Oba drony v tomto intervale stoja. Po začiatku rôznych
 manévrov rovnaký seed nezaručuje rovnakú výslednú trajektóriu.
+[Porovnanie hashov platných senzorových polí](results/repeat42/comparison.json)
+sa reprodukuje nástrojom `tools/compare_recordings.py`.
 
 Offline fault replay: GPS od 42 do 57 s vynechané, VO od 65 do 68 s vynechané,
 ďalšie GPS po 71 s posunuté o 6 m. Filter ostal konečný, nereštartoval sa,
@@ -225,3 +229,4 @@ vlastné procesy. `--gui` pridá okno Gazebo. `runs/` sa necommituje.
 
 Rovnice a ROS schéma sú v [návrhu](design.md). Podrobné protokoly a rozsah
 overenia vrátane čistého zostavenia sú vo [výsledkoch](validation.md).
+Na vysvetlenie kódu a malú zmenu parametrov slúži [príprava na obhajobu](defence.md).

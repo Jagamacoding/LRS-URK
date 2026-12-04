@@ -1,0 +1,12 @@
+Starting >>> localization_sensor_sim
+Finished <<< localization_sensor_sim [1.97s]
+Starting >>> lrs_assignment1
+--- stderr: lrs_assignment1
+** WARNING ** io features related to pcap will be disabled
+---
+Finished <<< lrs_assignment1 [1min 29s]
+Starting >>> lrs_localization
+Finished <<< lrs_localization [2.06s]
+
+Summary: 3 packages finished [1min 33s]
+  1 package had stderr output: lrs_assignment1

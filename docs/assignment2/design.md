@@ -162,7 +162,12 @@ autopilota namiesto jasného uzavretia polohovej slučky na našom EKF.
 Yaw držíme pri pôvodnej odhadnutej hodnote cez wrapped chybu a yaw-rate príkaz,
 bez zbytočného otáčania pri každom rohu. Zadanie predpisuje trasu, nie heading.
 Geofence je 12 m od originu a 5 m nad ním. Pri stale odhade (>0,5 s simulácie
-alebo 3 s bez prijatia), spojení, timeout služby alebo fázy sa let preruší.
+alebo 3 s bez prijatia odhadu), strate spojenia, stave staršom než 3 simulačné
+sekundy, timeout služby alebo fázy sa let preruší. Stav MAVROS má nominálne
+1 Hz podľa simulácie; jeho vek preto meriame simulačným časom lokálneho prijatia.
+Pôvodný 3-sekundový wall limit pri pomalom GUI nesprávne vyvolal ABORT,
+hoci odhad aj senzory prichádzali správne. Wall watchdog 3 s pre chýbajúci
+50 Hz odhad zostáva zachovaný.
 Po dosiahnutí posledného originu sa vyžiada LAND. DONE vznikne až po
 automatickom odzbrojení autopilota; nikdy nevypíname motory podľa hlučnej výšky.
 Pri pilotovej zmene režimu sa GUIDED znovu nevynucuje.
