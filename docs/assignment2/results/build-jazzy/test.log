@@ -5,7 +5,7 @@ Parse Config file:/home/lrs/lrs-clean-jazzy/build/lrs_assignment1/CTestConfigura
    Site: DESKTOP-SVOA7S0
    Build name: (empty)
  Add coverage exclude regular expressions.
-Create new tag: 20261204-0858 - Experimental
+Create new tag: 20261204-0907 - Experimental
 UpdateCTestConfiguration  from :/home/lrs/lrs-clean-jazzy/build/lrs_assignment1/CTestConfiguration.ini
 Parse Config file:/home/lrs/lrs-clean-jazzy/build/lrs_assignment1/CTestConfiguration.ini
 Test project /home/lrs/lrs-clean-jazzy/build/lrs_assignment1
@@ -38,12 +38,12 @@ test 2
 2: MIN: x = 0 y = 0 z = 0
 2: MAX: x = 4 y = 4 z = 4
 2: Flight path guard tests passed
-2/2 Test #2: path_guard_tests .................   Passed    0.05 sec
+2/2 Test #2: path_guard_tests .................   Passed    0.04 sec
 
 100% tests passed, 0 tests failed out of 2
 
 Total Test time (real) =   0.06 sec
-Finished <<< lrs_assignment1 [0.19s]
+Finished <<< lrs_assignment1 [0.21s]
 Starting >>> lrs_localization
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
@@ -56,8 +56,8 @@ test/test_package.py ..                                                  [ 20%]
 test/test_sensor_model.py ........                                       [100%]
 
 - generated xml file: /home/lrs/lrs-clean-jazzy/build/localization_sensor_sim/pytest.xml -
-============================== 10 passed in 0.18s ==============================
-Finished <<< localization_sensor_sim [1.17s]
+============================== 10 passed in 0.23s ==============================
+Finished <<< localization_sensor_sim [1.36s]
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
 cachedir: /home/lrs/lrs-clean-jazzy/build/lrs_localization/.pytest_cache
@@ -71,7 +71,7 @@ test/test_filter.py .......                                              [ 63%]
 test/test_protocol.py ....                                               [100%]
 
 - generated xml file: /home/lrs/lrs-clean-jazzy/build/lrs_localization/pytest.xml -
-============================== 11 passed in 0.77s ==============================
-Finished <<< lrs_localization [1.78s]
+============================== 11 passed in 0.88s ==============================
+Finished <<< lrs_localization [1.95s]
 
-Summary: 3 packages finished [2.17s]
+Summary: 3 packages finished [2.42s]

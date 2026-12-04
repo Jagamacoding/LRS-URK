@@ -44,7 +44,7 @@ def evaluate(bag, output):
         if ax.get_legend_handles_labels()[0]:
             ax.legend()
     fig.tight_layout()
-    fig.savefig(output/'evaluation.png', dpi=140)
+    fig.savefig(output/'evaluation.png', dpi=140, bbox_inches='tight', pad_inches=.15)
     plt.close(fig)
     (output/'evaluation.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2))

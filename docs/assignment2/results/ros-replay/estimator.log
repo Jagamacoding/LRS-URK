@@ -1,0 +1,16 @@
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-04-10-13-33-469918-DESKTOP-SVOA7S0-472
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [491]
+[estimator-1] [INFO] [1796375613.988603902] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796375616.265795525] [localization_estimator]: Initialized from 15 GPS samples; position=[-6.61831704 12.88161616  0.06463081]
+[estimator-1] [INFO] [1796375616.266571125] [localization_estimator]: gps: recovered/active
+[estimator-1] [INFO] [1796375616.266983425] [localization_estimator]: vo: recovered/active
+[estimator-1] [INFO] [1796375616.267338326] [localization_estimator]: imu: recovered/active
+[estimator-1] [INFO] [1796375624.465627619] [localization_estimator]: gps: timeout; predicting without updates
+[estimator-1] [INFO] [1796375627.265496844] [localization_estimator]: gps: recovered/active
+[estimator-1] [WARN] [1796375627.825610328] [localization_estimator]: GPS rejected: NIS=76.431 > gate=16.266
+[estimator-1] [INFO] [1796375628.865791986] [localization_estimator]: vo: timeout; predicting without updates
+[estimator-1] [INFO] [1796375629.465530877] [localization_estimator]: vo: recovered/active
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[INFO] [estimator-1]: process has finished cleanly [pid 491]

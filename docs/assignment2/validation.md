@@ -1,5 +1,50 @@
 # Overenie a záznamy
 
+## Finálny overený systém
+
+Runtime zdroje `03af5e047c19d683be8cca36e82970587ca7e2a2`, čistý checkout
+z GitHubu, Jazzy vo WSL2, **viditeľné Gazebo GUI**, nový seed 123.
+[Celý úspešný záznam a protokol](results/final-gui123/) obsahuje oba okruhy,
+živé fault služby, návrat, pristátie, disarm a čisté ukončenie vlastných uzlov.
+Výsledky vznikli bez manuálneho riadenia a bez zmeny runtime zdrojov počas behu.
+
+| Výsledok | Hodnota |
+|---|---:|
+| Stav | DONE, disarmed; ciele 0 až 8 |
+| Vzlet až DONE | 84.020 sim s |
+| Celý experiment vrátane čakania/cleanup | 239.883 reálnych s |
+| EKF priestorová RMSE voči truth | 0.241 m |
+| Yaw RMSE | 2.23° |
+| Najväčší krok odhadu | 0.216 m |
+| Priemerná / maximálna skutočná výška pri navigácii | 2.096 / 2.259 m |
+| Najväčšia pravá vzdialenosť od cieľa pri prechode rohom | 0.550 m |
+| Návrat voči skutočnému počiatočnému XY | 0.484 m |
+| Maximálny horizontálny príkaz | 0.5 m/s |
+| Odmietnuté GPS | 1, NIS 76.431 > 16.266 |
+| Neplatné merania / neskoré merania | 0 / 0 |
+| Minimálna vlastná hodnota konečného P | 3.19 × 10⁻⁷ > 0 |
+
+GPS bolo vypnuté 42.511–57.512 sim s, teda **15.001 sim s**, počas ktorých
+uplynulo 30.481 reálnych s. VO výpadok 65.513–68.514 sim s trval
+**3.001 sim s** a 7.117 reálnych s. Outlier sa vyžiadal pri 60.513 sim s.
+Obnovenie správ nemalo za následok reset filtra ani misie.
+
+Origin je prvý odhad, nie truth štart. Pri tomto seede má už počiatočný GPS
+priemer približne 0.38 m chybu X; preto návrat ku správnemu odhadnutému originu
+nemusí skončiť presne na fyzickej štartovej súradnici. Tieto dve metriky sa
+nezamieňajú. Maximálna chyba v rohu a drift sú priznané, nie filtrované z výsledkov.
+
+![Finálny GUI let](results/final-gui123/flight.png)
+
+Záznam sa prehral aj cez skutočný ROS estimator na oddelenej doméne 49,
+bez Gazebo a autopilota, iba tromi povolenými témami a generovaným `/clock`.
+[Protokol replay](results/ros-replay/replay_check.json): 5380 monotónnych odhadov,
+žiadny neplatný výstup, konečné X/P a odmietnutie nahraného outlieru.
+
+```bash
+ROS_DOMAIN_ID=49 python3 tools/check_ros_replay.py PATH_TO_FAULT_BAG --output runs/ros-replay
+```
+
 ## Prvé úplné fyzikálne lety
 
 Zdroj riadenia a filtra: `203ff927f9631fda537efbf57b99d4f24375303f`.
@@ -55,7 +100,7 @@ sekúnd vrátane predletového čakania a ukončovania.
 Vo vývojových záznamoch bol po DONE pri ukončovaní viditeľný KeyboardInterrupt
 estimatora: experiment posielal SIGINT celej skupine a `ros2 launch` ho poslal
 deťom znovu počas cleanup. Úprava signalizuje iba launch proces, ktorý signál
-distribuuje raz. Nejde o prerušenie počas letu; oprava sa overuje v čistom behu.
+distribuuje raz. Nejde o prerušenie počas letu; oprava je overená vo finálnom GUI behu.
 
 ## Neúspešný GUI pokus a zistená príčina
 

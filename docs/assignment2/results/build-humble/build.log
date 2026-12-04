@@ -1,6 +1,6 @@
 Starting >>> lrs_assignment1
-Finished <<< lrs_assignment1 [0.53s]
+Finished <<< lrs_assignment1 [57.5s]
 Starting >>> lrs_localization
-Finished <<< lrs_localization [1.42s]
+Finished <<< lrs_localization [1.80s]
 
-Summary: 2 packages finished [2.20s]
+Summary: 2 packages finished [59.6s]

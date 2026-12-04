@@ -1,0 +1,44 @@
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-04-10-07-30-209929-DESKTOP-SVOA7S0-1309
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [1353]
+[INFO] [mission_node-2]: process started with pid [1354]
+[mission_node-2] [INFO] [1796375250.495615282] [mission_control]: Localization mode: feedback only own estimate + MAVROS state; two ENU laps
+[estimator-1] [INFO] [1796375251.018278013] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796375266.814256972] [localization_estimator]: Initialized from 15 GPS samples; position=[-6.61831704 12.88161616  0.06463081]
+[estimator-1] [INFO] [1796375266.815709273] [localization_estimator]: gps: recovered/active
+[mission_node-2] [INFO] [1796375266.816125373] [mission_control]: Origin from first valid estimate: -6.618 12.882 0.065
+[estimator-1] [INFO] [1796375266.816395273] [localization_estimator]: vo: recovered/active
+[estimator-1] [INFO] [1796375266.816938073] [localization_estimator]: imu: recovered/active
+[mission_node-2] [INFO] [1796375304.896245859] [mission_control]: Localization goal 0/8: ENU -6.62 12.88 2.06
+[mission_node-2] [INFO] [1796375304.896386259] [mission_control]: State: SET_MODE
+[mission_node-2] [INFO] [1796375304.935872159] [mission_control]: State: ARM
+[mission_node-2] [INFO] [1796375308.735832886] [mission_control]: State: TAKEOFF
+[mission_node-2] [INFO] [1796375325.416145522] [mission_control]: Localization goal 1/8: ENU -6.62 8.88 2.06
+[mission_node-2] [INFO] [1796375325.416378222] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796375343.935927993] [mission_control]: Localization goal 2/8: ENU -4.12 8.88 2.06
+[mission_node-2] [INFO] [1796375343.936110193] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796375349.248652849] [localization_estimator]: gps: timeout; predicting without updates
+[mission_node-2] [INFO] [1796375358.175946089] [mission_control]: Localization goal 3/8: ENU -4.12 12.88 2.06
+[mission_node-2] [INFO] [1796375358.176078089] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796375375.775947725] [mission_control]: Localization goal 4/8: ENU -6.62 12.88 2.06
+[mission_node-2] [INFO] [1796375375.776111626] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796375377.274404800] [localization_estimator]: gps: recovered/active
+[estimator-1] [WARN] [1796375382.864125397] [localization_estimator]: GPS rejected: NIS=76.431 > gate=16.266
+[mission_node-2] [INFO] [1796375390.776551934] [mission_control]: Localization goal 5/8: ENU -6.62 8.88 2.06
+[mission_node-2] [INFO] [1796375390.776759034] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796375396.027899048] [localization_estimator]: vo: timeout; predicting without updates
+[estimator-1] [INFO] [1796375402.897383111] [localization_estimator]: vo: recovered/active
+[mission_node-2] [INFO] [1796375410.935857849] [mission_control]: Localization goal 6/8: ENU -4.12 8.88 2.06
+[mission_node-2] [INFO] [1796375410.935947049] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796375423.935841128] [mission_control]: Localization goal 7/8: ENU -4.12 12.88 2.06
+[mission_node-2] [INFO] [1796375423.935958528] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796375441.975998191] [mission_control]: Localization goal 8/8: ENU -6.62 12.88 2.06
+[mission_node-2] [INFO] [1796375441.976229991] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796375455.256081864] [mission_control]: State: LAND
+[mission_node-2] [INFO] [1796375482.735856503] [mission_control]: State: DONE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mission_node-2]: sending signal 'SIGINT' to process[mission_node-2]
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[mission_node-2] [INFO] [1796375488.861943993] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [mission_node-2]: process has finished cleanly [pid 1354]
+[INFO] [estimator-1]: process has finished cleanly [pid 1353]

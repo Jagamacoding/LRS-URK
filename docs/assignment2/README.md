@@ -9,6 +9,9 @@ Vývoj prebieha vo vetve `assignment2`; hotové A1 zostáva vo vetve `assignment
 Distribúcia WSL `LRS` už obsahuje potrebné prostredie. Pracovné zdroje sú
 v `/home/lrs/lrs_ws`, z Windows cez `\\wsl.localhost\LRS\home\lrs\lrs_ws`.
 Netreba meniť dual boot ani inštalovať ďalší systém.
+V pôvodnom Windows priečinku `LRS/setup/Spustit-A2.cmd` je pripravené
+spustenie dvojklikom. Zapne viditeľné Gazebo a celý test so seedom 42.
+Lokálna kópia je z verzovaného `tools/Run-A2.cmd` a používa workspace vo WSL.
 
 ```powershell
 # PowerShell: celý let vrátane troch porúch, viditeľné Gazebo
@@ -117,6 +120,7 @@ ros2 launch localization_sensor_sim localization_sensors.launch.py seed:=42
 Terminál 5 – záznam, potom terminál 6 – vlastný systém:
 
 ```bash
+mkdir -p runs
 ros2 bag record -a --use-sim-time -o runs/manual42
 ```
 
@@ -174,11 +178,13 @@ spustiť estimator, pretože simulačný čas začína od začiatku.
 - Ubuntu 24.04 vo WSL2, Jazzy, Gazebo Harmonic s GPU a ArduPilot SITL.
 - A1 krátky let a pristátie: [baseline](baseline/).
 - Charakterizácia: stojaci dron, vzlet, pohyb v štyroch smeroch, pristátie.
-- Vlastný EKF, 10 Python testov; pôvodné 2 C++ testy A1 prechádzajú.
+- Vlastný EKF, 11 Python testov; pôvodné 2 C++ testy A1 prechádzajú.
 - Offline replay meraní seed 42 a 73 a umelých výpadkov.
 - Úplné dva okruhy na vlastnom odhade, pristátie a odzbrojenie, seed 42.
 - Rovnaká misia pri seede 73 so živým GPS/VO výpadkom a GPS outlierom.
   [Výsledky, grafy a záznamy](validation.md).
+- Finálny GUI let z čistého checkoutu, seed 123: oba okruhy, všetky poruchy,
+  pristátie a odzbrojenie za 84 sim s. Skutočný ROS replay tiež overený.
 
 | Meranie | Seed 42 | Seed 73 |
 |---|---:|---:|
@@ -191,6 +197,9 @@ spustiť estimator, pretože simulačný čas začína od začiatku.
 | EKF priestorová RMSE [m] | 0.255 | 0.262 |
 | EKF yaw RMSE [°] | 2.43 | 0.69 |
 
+Hodnoty EKF v tejto tabuľke sú prvé replay merania pred úpravou Q;
+aktuálne letové overenie a revízie sú vo [výsledkoch](validation.md).
+
 Pri opakovaní seedu 42 sú všetky prijaté GPS (120), VO (720) a IMU (2399)
 správy vrátane značiek pred 24. simulačnou sekundou **bitovo zhodné v načítaných
 číselných poliach**. Oba drony v tomto intervale stoja. Po začiatku rôznych
@@ -198,11 +207,11 @@ manévrov rovnaký seed nezaručuje rovnakú výslednú trajektóriu.
 [Porovnanie hashov platných senzorových polí](results/repeat42/comparison.json)
 sa reprodukuje nástrojom `tools/compare_recordings.py`.
 
-Offline fault replay: GPS od 42 do 57 s vynechané, VO od 65 do 68 s vynechané,
+Prvý offline fault replay: GPS od 42 do 57 s vynechané, VO od 65 do 68 s vynechané,
 ďalšie GPS po 71 s posunuté o 6 m. Filter ostal konečný, nereštartoval sa,
 odmietol jediný vložený outlier: NIS 117.49 > 16.266. RMSE 0.284 m.
 Najväčšia zmena výstupnej polohy medzi vzorkami bola 0.572 m pri VO výpadku;
-tento prípad treba posúdiť aj v živom riadení. Žiadny výsledok nebol ručne vybratý
+tento prípad motivoval overenú úpravu Q, opísanú vo výsledkoch. Žiadny výsledok nebol ručne vybratý
 ako náhrada nepodareného behu.
 
 Záznamy meraní obsahujú hlavičkové simulačné časy; grafy sú v sekundách simulácie.
@@ -230,3 +239,4 @@ vlastné procesy. `--gui` pridá okno Gazebo. `runs/` sa necommituje.
 Rovnice a ROS schéma sú v [návrhu](design.md). Podrobné protokoly a rozsah
 overenia vrátane čistého zostavenia sú vo [výsledkoch](validation.md).
 Na vysvetlenie kódu a malú zmenu parametrov slúži [príprava na obhajobu](defence.md).
+`readiness.json` je historický audit z 1. 12. pred implementáciou A2, nie aktuálny stav riešenia.

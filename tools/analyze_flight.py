@@ -109,7 +109,7 @@ def analyze(run):
         ax.legend(fontsize=8)
     fig.suptitle(f"Live {manifest['scenario']}, seed {manifest['seed']}")
     fig.tight_layout()
-    fig.savefig(run/'flight.png', dpi=140)
+    fig.savefig(run/'flight.png', dpi=140, bbox_inches='tight', pad_inches=.15)
     plt.close(fig)
     (run/'flight.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ['corners', 'last_filter_status']}, indent=2))
