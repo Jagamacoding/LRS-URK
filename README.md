@@ -1,6 +1,7 @@
 # LRS-URK — Zadania 1 a 2
 
-**Zadanie 2 – Drone localisation:** [spustenie a výsledky](docs/assignment2/README.md),
+**Zadanie 2 – Drone localisation:** [návod na spustenie](docs/assignment2/running.md),
+[prehľad a výsledky](docs/assignment2/README.md),
 [návrh EKF a riadenia](docs/assignment2/design.md),
 [ROS balík](src/lrs_localization/README.md). Vlastný osemstavový filter fúzuje
 GPS, VO a gyro a rozširuje controller A1 režimom `localization`.

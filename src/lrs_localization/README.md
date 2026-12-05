@@ -7,10 +7,21 @@ Výstup `/localization/estimate` je `nav_msgs/Odometry`: poloha/yaw v ENU `map`,
 lineárny twist v `base_link`. `/localization/filter_status` obsahuje bias,
 diagonálu P, NIS, počty odmietnutí a vek senzorov.
 
+| Dokument | Obsah |
+|---|---|
+| [Návod na samostatné spustenie](../../docs/assignment2/running.md) | Windows/WSL aj Linux, inštalácia, build, normálny let a fault test, ručné terminály, analýza a bežné problémy. |
+| [Technický návrh](../../docs/assignment2/design.md) | Rovnice filtra, súradnice a riadenie. |
+| [Overenie a výsledky](../../docs/assignment2/validation.md) | Testy, grafy a zaznamenané úspešné misie. |
+
+Nasledujúce sú iba príkazy pre samostatný monitor a estimator, každý vo vlastnom
+termináli s načítaným workspace. Úplná misia a jej závislosti sú v návode vyššie.
+
 ```bash
 colcon build --packages-select lrs_localization
 source install/setup.bash
+# V jednom termináli:
 ros2 run lrs_localization sensor_monitor --ros-args -p use_sim_time:=true
+# V druhom termináli s načítaným workspace:
 ros2 launch lrs_localization estimator.launch.py
 ```
 
