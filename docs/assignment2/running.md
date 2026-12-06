@@ -50,7 +50,7 @@ Otvorí sa Gazebo a spustí sa úplná misia so seedom 42, vrátane výpadku GPS
 VO a GPS outlieru. Najskôr sa inicializujú senzory a autopilot; dron preto
 nevzlietne okamžite. Potom preletí dva okruhy a pristane. Spúšťač po vypnutí
 motorov ukončí svoje procesy a vypíše výsledok. Celý beh na tomto PC môže
-trvať približne **4 minúty reálneho času**, samotný let približne 80–90 s simulácie.
+trvať približne **4–5 minút reálneho času**, samotný let približne 80–90 s simulácie.
 
 Počas behu nespúšťaj druhú kópiu simulácie a nepozastavuj fyziku Gazeba.
 Automatický spúšťač už zabezpečuje svet, SITL, MAVROS, senzory, estimator,

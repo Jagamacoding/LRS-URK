@@ -18,6 +18,7 @@ Výsledky, rovnice a dve schémy sú v [návrhu](design.md) a [overení](validat
 | Čo sa deje bez VO? | Gyro + pohybový model predikujú, GPS drží polohu, neistota narastie; návrat VO znovu opravuje rýchlosť/yaw. |
 | Je yaw presný navždy? | Nie. Drift VO yaw je ďalšia chyba, ktorú model s ôsmimi stavmi úplne neoddelí od gyro biasu. |
 | Ako sa lieta na našom odhade? | C++ počíta polohovú chybu z EKF, posiela obmedzenú rýchlosť a yaw rate; MAVROS zabezpečuje transport a autopilot nízke slučky. |
+| Prečo 100 GPS vzoriek pred prvým odhadom? | Prvý odhad sa stane nemenným originom. Pri 5 Hz čakáme asi 20 sim s; priemer znižuje štandardnú chybu nezávislého GPS šumu ako 1/√N. Výška ostáva 2 m nad týmto odhadom, bez truth alebo korekcie podľa seedu. |
 | Čo znamená RMSE? | Chyba EKF voči truth v samostatnej offline analýze, nie odchýlka MAVROS polohy od setpointu. |
 
 Ukázať zdroje `filter.py` (predikcia, VO Jacobian, Joseph, NIS), `protocol.py`
@@ -34,7 +35,7 @@ ros2 launch lrs_localization mission.launch.py speed:=0.4 tolerance:=0.3
 
 Očakávanie: nižšia rýchlosť predĺži let; väčšia tolerancia dovolí skončiť leg
 ďalej od rohu. Parametre filtra meniť v samostatnom YAML cez `params_file:=...`.
-Pre prvý odhad treba ponechať približne tri sekundy stojaci dron a po dokončení
+Pre prvý odhad treba ponechať približne 20 simulačných sekúnd stojaci dron a po dokončení
 nevynucovať ďalší vzlet bez nového štartu simulácie a uzlov.
 
 Na odovzdanie použiť posledný overený commit vetvy `assignment2`, nie A1 vetvu.

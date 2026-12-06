@@ -1,0 +1,74 @@
+{
+  "commit": "718e160585cc54cfe8e17a9f811cb08f4e569b03",
+  "git_status": "",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "os_release": {
+    "NAME": "Ubuntu",
+    "ID": "ubuntu",
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "VERSION": "24.04.5 LTS (Noble Numbat)",
+    "VERSION_CODENAME": "noble",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "noble",
+    "LOGO": "ubuntu-logo"
+  },
+  "ros_distro": "jazzy",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "numpy": "1.26.4",
+  "packages": [
+    "localization_sensor_sim",
+    "lrs_assignment1",
+    "lrs_localization"
+  ],
+  "symlink_install": false,
+  "steps": [
+    {
+      "step": "build",
+      "command": [
+        "/usr/bin/python3",
+        "/usr/bin/colcon",
+        "build",
+        "--packages-select",
+        "localization_sensor_sim",
+        "lrs_assignment1",
+        "lrs_localization",
+        "--executor",
+        "sequential"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "test",
+      "command": [
+        "/usr/bin/python3",
+        "/usr/bin/colcon",
+        "test",
+        "--packages-select",
+        "localization_sensor_sim",
+        "lrs_assignment1",
+        "lrs_localization",
+        "--event-handlers",
+        "console_direct+"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "results",
+      "command": [
+        "/usr/bin/python3",
+        "/usr/bin/colcon",
+        "test-result",
+        "--verbose"
+      ],
+      "returncode": 0
+    }
+  ],
+  "passed": true,
+  "test_summary": "Summary: 24 tests, 0 errors, 0 failures, 0 skipped\n"
+}

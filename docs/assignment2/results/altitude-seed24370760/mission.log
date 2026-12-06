@@ -1,0 +1,45 @@
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-06-12-54-25-451983-DESKTOP-SVOA7S0-465
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [549]
+[INFO] [mission_node-2]: process started with pid [550]
+[mission_node-2] [INFO] [1796558065.945237049] [mission_control]: Localization mode: feedback only own estimate + MAVROS state; two ENU laps
+[estimator-1] [INFO] [1796558066.356036966] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796558111.159095338] [localization_estimator]: Initialized from 100 GPS samples; position=[-7.11083219 13.04517923  0.03852975]
+[estimator-1] [INFO] [1796558111.160410904] [localization_estimator]: gps: recovered/active
+[mission_node-2] [INFO] [1796558111.160066197] [mission_control]: Origin from first valid estimate: -7.111 13.045 0.039
+[estimator-1] [INFO] [1796558111.161615933] [localization_estimator]: vo: recovered/active
+[estimator-1] [INFO] [1796558111.163010455] [localization_estimator]: imu: recovered/active
+[mission_node-2] [INFO] [1796558157.978654244] [mission_control]: Localization goal 0/8: ENU -7.11 13.05 2.04
+[mission_node-2] [INFO] [1796558157.983502484] [mission_control]: State: SET_MODE
+[mission_node-2] [INFO] [1796558158.130307252] [mission_control]: State: ARM
+[mission_node-2] [INFO] [1796558160.369292677] [mission_control]: State: TAKEOFF
+[mission_node-2] [INFO] [1796558167.404202285] [mission_control]: Confirmed climb on own estimate; handing over to velocity control
+[mission_node-2] [INFO] [1796558174.124343949] [mission_control]: Localization goal 1/8: ENU -7.11 9.05 2.04
+[mission_node-2] [INFO] [1796558174.125959104] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796558196.084282060] [mission_control]: Localization goal 2/8: ENU -4.61 9.05 2.04
+[mission_node-2] [INFO] [1796558196.084391629] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796558200.600346770] [localization_estimator]: gps: timeout; predicting without updates
+[mission_node-2] [INFO] [1796558207.731610629] [mission_control]: Localization goal 3/8: ENU -4.61 13.05 2.04
+[mission_node-2] [INFO] [1796558207.732043011] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796558226.891511938] [mission_control]: Localization goal 4/8: ENU -7.11 13.05 2.04
+[mission_node-2] [INFO] [1796558226.891622664] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796558228.667141461] [localization_estimator]: gps: recovered/active
+[estimator-1] [WARN] [1796558234.124072681] [localization_estimator]: GPS rejected: NIS=112.881 > gate=16.266
+[mission_node-2] [INFO] [1796558235.652423134] [mission_control]: Localization goal 5/8: ENU -7.11 9.05 2.04
+[mission_node-2] [INFO] [1796558235.652510671] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796558245.503184830] [localization_estimator]: vo: timeout; predicting without updates
+[estimator-1] [INFO] [1796558251.556060562] [localization_estimator]: vo: recovered/active
+[mission_node-2] [INFO] [1796558254.693672641] [mission_control]: Localization goal 6/8: ENU -4.61 9.05 2.04
+[mission_node-2] [INFO] [1796558254.693823693] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796558265.983510532] [mission_control]: Localization goal 7/8: ENU -4.61 13.05 2.04
+[mission_node-2] [INFO] [1796558265.983632958] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796558282.823570768] [mission_control]: Localization goal 8/8: ENU -7.11 13.05 2.04
+[mission_node-2] [INFO] [1796558282.823718500] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796558291.933963647] [mission_control]: State: LAND
+[mission_node-2] [INFO] [1796558317.333931584] [mission_control]: State: DONE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mission_node-2]: sending signal 'SIGINT' to process[mission_node-2]
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[mission_node-2] [INFO] [1796558327.185670903] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [mission_node-2]: process has finished cleanly [pid 550]
+[INFO] [estimator-1]: process has finished cleanly [pid 549]

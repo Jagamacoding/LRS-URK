@@ -57,6 +57,10 @@ Súbory s prispením AI majú hlavičku podľa pokynu v zadaní
   oba okruhy, GPS 15 s, VO 3 s, GPS outlier, pristátie a odzbrojenie za
   78.012 sim s. [Záznam a presné metriky](validation.md#finálny-overený-systém).
   Aktuálne zostavenie a testy: Jazzy 24, Humble 14, bez chýb.
+- Finálna úprava inicializácie: 100 GPS vzoriek pred prvým odhadom namiesto 15.
+  Nové úplné poruchové lety seed 42, 175126841 a náhodný 24370760 úspešne
+  pristáli; priemerné skutočné výšky 1.873 / 2.194 / 2.064 m. Posledný beh
+  bol viditeľný v Gazebe. [Presné metriky a hranice riešenia](validation.md#finálny-overený-systém).
 
 | Meranie | Seed 42 | Seed 73 |
 |---|---:|---:|

@@ -1,0 +1,8 @@
+Starting >>> localization_sensor_sim
+Finished <<< localization_sensor_sim [1.64s]
+Starting >>> lrs_assignment1
+Finished <<< lrs_assignment1 [49.6s]
+Starting >>> lrs_localization
+Finished <<< lrs_localization [1.56s]
+
+Summary: 3 packages finished [53.1s]

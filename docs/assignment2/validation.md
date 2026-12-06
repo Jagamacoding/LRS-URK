@@ -2,7 +2,54 @@
 
 ## Finálny overený systém
 
-Finálny viditeľný beh zo **6. 12. 2026**, nový náhodne zvolený seed **175126841**,
+### Dlhšia inicializácia originu — finálna úprava 6. 12. 2026
+
+Runtime commit **`718e160585cc54cfe8e17a9f811cb08f4e569b03`** priemeruje pred prvým
+výstupom 100 GPS vzoriek namiesto 15. Parameter výšky zostáva **2.0 m** nad
+prvým odhadnutým originom; žiadny odhad ani controller nečítajú truth.
+Zmena znižuje štatistickú chybu počiatočného priemeru a nemení rovnice EKF,
+riadiaci zákon, hluk senzorov ani ich kovariancie. Cenou je asi 20 sim s
+čakania na GPS priemer a následných 20 sim s na prípravu autopilota.
+
+Všetky tri nové lety štartovali s čistým Git statusom, absolvovali ciele 0–8,
+15-sekundový GPS výpadok, 3-sekundový VO výpadok a GPS outlier a skončili
+**DONE, disarmed**, bez resetu filtra a bez manuálneho riadenia.
+
+| Meranie | [Seed 42](results/altitude-seed42/) | [Seed 175126841](results/altitude-seed175126841/) | [Nový náhodný seed 24370760](results/altitude-seed24370760/) |
+|---|---:|---:|---:|
+| Gazebo | bez GUI | bez GUI | viditeľné GUI, llvmpipe |
+| Vzlet až DONE [sim s] | 79.011 | 79.002 | 80.025 |
+| Priemerná skutočná výška [m] | 1.873 | 2.194 | 2.064 |
+| Maximálna skutočná výška [m] | 2.116 | 2.514 | 2.214 |
+| Priestorová RMSE EKF [m] | 0.218 | 0.247 | 0.228 |
+| Yaw RMSE [°] | 3.32 | 0.91 | 1.73 |
+| Návrat voči skutočnému štartu XY [m] | 0.044 | 0.112 | 0.274 |
+| Najväčší krok odhadu [m] | 0.158 | 0.235 | 0.505 |
+| Odmietnuté GPS | 1 | 2 | 1 |
+| Neplatné / neskoré / duplicitné merania | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Pri seede 175126841 bola pred úpravou priemerná skutočná výška 1.612 m;
+po úprave je 2.194 m. Dlhšie predletové čakanie posúva let do inej časti tej
+istej šumovej stopy: porovnávame výsledné správanie systému, nie identické
+merania počas pohybu. Výška stále závisí od chyby odhadu a driftu VO; presné
+2 m nad fyzickou podlahou nie sú garantované. Pri tomto seede bolo maximum
+2.514 m. Pri novom seede 24370760 vznikla pri obnovení VO medzi 84.27–84.29
+sim s korekcia odhadu veľkosti 0.505 m, najmä v Z. Ide o korekciu EKF po
+tracking loss; nie je to fyzický skok dronu, reset ani prijatie GPS outlieru.
+Je to viditeľná hranica plynulosti tohto jednoduchého modelu a ostáva v zázname.
+
+![Finálny náhodný seed 24370760](results/altitude-seed24370760/flight.png)
+
+Aktuálny čistý checkout prešiel zostavením a testami na oboch distribúciách:
+[Jazzy: 24 testov](results/build-jazzy-altitude/verification.json),
+[Humble: 14 testov](results/build-humble-altitude/verification.json),
+bez chýb a bez preskočených testov. Celé fyzikálne lety sú overené na Jazzy
+vo WSL2; úplný let na spolužiakovom alebo školskom Humble PC treba vyskúšať
+samostatne. Každý odkaz na let obsahuje aj komprimovaný rosbag a manifest.
+
+### Predchádzajúci beh s kratšou inicializáciou — seed 175126841
+
+Predchádzajúci viditeľný beh zo **6. 12. 2026**, nový náhodne zvolený seed **175126841**,
 runtime commit `76e3f79d5e0eddbb88c98352b94139bf81d5065a`, prázdny Git status
 pri štarte, Jazzy vo WSL2. Gazebo používalo softvérové vykresľovanie `llvmpipe`;
 pozorovaný obraz počas letu bol čitateľný. [Úplný záznam](results/final-seed175126841/)
