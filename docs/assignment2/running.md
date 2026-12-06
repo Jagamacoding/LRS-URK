@@ -412,8 +412,10 @@ Očakávanie bez výpadkov je približne GPS 5 Hz, VO 30 Hz a IMU 100 Hz.
 ros2 launch lrs_localization estimator.launch.py
 ```
 
-Po približne troch simulačných sekundách na stojacom drone sa inicializuje
-filter a začne publikovať `/localization/estimate`. Samotný estimator dron nearmuje.
+Po prijatí 100 GPS vzoriek, približne 20 simulačných sekundách na stojacom drone,
+sa inicializuje filter a začne publikovať `/localization/estimate`.
+Samotný estimator dron nearmuje. Controller potom čaká ďalších 20 sim s
+na inicializáciu autopilota; dlhšie predletové čakanie je očakávané.
 
 **Úplná misia na vlastnom odhade:**
 

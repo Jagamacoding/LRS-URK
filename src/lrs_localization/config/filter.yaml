@@ -15,5 +15,5 @@ localization_estimator:
     initial_velocity_variance: 0.25
     initial_yaw_variance: 0.01
     initial_bias_variance: 0.0025
-    initial_gps_samples: 15
+    initial_gps_samples: 100
     reorder_seconds: 0.05

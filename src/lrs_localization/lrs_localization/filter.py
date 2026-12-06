@@ -22,7 +22,9 @@ class Settings:
     initial_velocity_variance: float = 0.25
     initial_yaw_variance: float = 0.01
     initial_bias_variance: float = 0.0025
-    initial_gps_samples: int = 15
+    # At 5 Hz, 100 stationary samples reduce 0.9 m GPS Z noise to ~0.09 m
+    # standard error before the first published estimate fixes mission origin.
+    initial_gps_samples: int = 100
     reorder_seconds: float = 0.05
 
     def __post_init__(self):

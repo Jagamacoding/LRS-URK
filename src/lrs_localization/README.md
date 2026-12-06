@@ -34,8 +34,10 @@ GPS opravuje xyz so štatistickou bránou. VO opravuje body rýchlosť cez skuto
 nelineárny model a yaw; driftujúca VO xyz sa nefúzuje. Josephova forma aktualizuje P.
 Rýchle a pomalé merania sa spracúvajú asynchrónne podľa ich simulačných značiek,
 s 50 ms oknom na preskupenie. Neskoré staršie správy a duplikáty sa počítajú a zahodia.
-Prvý odhad pri stojacom drone priemeruje 15 GPS vzoriek, yaw berie z VO,
-bias začína nulou s neistotou. Nastavenia sú v `config/filter.yaml`.
+Prvý odhad pri stojacom drone priemeruje 100 GPS vzoriek (približne 20 sim s),
+yaw berie z VO, bias začína nulou s neistotou. Dlhší priemer znižuje chybu
+prvého odhadu, ktorý controller uloží ako nemenný origin misie. Nastavenia sú
+v `config/filter.yaml`.
 
 Replay bez Gazebo/SITL, spúšťaný z koreňa repozitára:
 

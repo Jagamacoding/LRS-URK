@@ -111,12 +111,17 @@ táto hranica je viditeľná aj na grafoch a nezakrýva sa znalosťou simulátor
 
 ## Inicializácia a časovanie
 
-Pri stojacom drone priemerujeme prvých 15 platných GPS vzoriek, yaw získame
-z posledného VO a gyro musí byť dostupné. Žiadna spawn poloha sa nekóduje.
+Pri stojacom drone priemerujeme prvých 100 platných GPS vzoriek, yaw získame
+z posledného VO a gyro musí byť dostupné. Pri 5 Hz to trvá približne 20 sim s.
+Pre nezávislý GPS Z šum so smerodajnou odchýlkou 0,9 m má priemer 100 vzoriek
+štandardnú chybu približne 0,09 m; pri pôvodných 15 vzorkách je to 0,23 m.
+Dlhšia inicializácia obmedzuje náhodnú chybu prvého originu, od ktorého sa
+odvodzuje aj cieľová výška. Žiadna spawn poloha ani korekcia podľa konkrétneho
+seedu sa nekóduje. Nevýhodou je dlhšie čakanie pred prvým odhadom.
 Počiatočné P má GPS kovarianciu priemeru plus podlahu 0,04 m², rýchlosť
 0,25 (m/s)², yaw 0,01 rad² a bias 0,0025 (rad/s)². Bias začína nulou
-s neistotou, nie skrytou hodnotou učiteľského modelu. Počas prvých troch
-sekúnd sa nesmie dron presúvať; tento predpoklad je zámerný.
+s neistotou, nie skrytou hodnotou učiteľského modelu. Počas inicializácie
+sa nesmie dron presúvať; tento predpoklad je zámerný.
 
 Tri callbacky nevytvárajú synchronizované trojice. Vkladajú samostatné merania
 do časovej haldy, ktorej watermark je najnovšia prijatá značka mínus 50 ms.
