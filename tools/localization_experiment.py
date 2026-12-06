@@ -222,6 +222,8 @@ def main():
                      root/'src/lrs_localization/config/mission_gui.config', Path(__file__).resolve()]}
     manifest['filter_parameters'] = yaml.safe_load((root/'src/lrs_localization/config/filter.yaml').read_text())
     manifest['ros_distro'] = os.environ.get('ROS_DISTRO')
+    manifest['rendering_environment'] = {name: os.environ.get(name) for name in
+                                       ['GALLIUM_DRIVER', 'LIBGL_ALWAYS_SOFTWARE', 'LP_NUM_THREADS']}
     manifest['external_revisions'] = {
         name: subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=path, text=True).strip()
         for name, path in [('teacher', teacher), ('ardupilot', ardupilot),
