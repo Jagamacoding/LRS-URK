@@ -2,6 +2,45 @@
 
 ## Finálny overený systém
 
+Finálny viditeľný beh zo **6. 12. 2026**, nový náhodne zvolený seed **175126841**,
+runtime commit `76e3f79d5e0eddbb88c98352b94139bf81d5065a`, prázdny Git status
+pri štarte, Jazzy vo WSL2. Gazebo používalo softvérové vykresľovanie `llvmpipe`;
+pozorovaný obraz počas letu bol čitateľný. [Úplný záznam](results/final-seed175126841/)
+obsahuje rosbag, manifest, grafy, logy a odpočet živých ROS subscriptions.
+
+| Výsledok | Hodnota |
+|---|---:|
+| Stav | DONE, disarmed; oba okruhy, ciele 0 až 8 |
+| Vzlet až DONE | 78.012 sim s |
+| Celý experiment vrátane čakania/cleanup | 215.360 reálnych s |
+| Priestorová / yaw RMSE | 0.224 m / 0.92° |
+| Najväčší krok odhadu | 0.238 m |
+| Priemerná / maximálna skutočná výška pri navigácii | 1.612 / 1.861 m |
+| Najväčšia pravá vzdialenosť od cieľa pri prechode rohom | 0.366 m |
+| Návrat voči skutočnému počiatočnému XY | 0.117 m |
+| Maximálny horizontálny príkaz | 0.5 m/s |
+| Odmietnuté GPS | 2 |
+| Neplatné / neskoré / duplicitné merania | 0 / 0 / 0 |
+| Minimálna vlastná hodnota konečného P | 3.20 × 10⁻⁷ > 0 |
+
+GPS výpadok 39.688–54.689 trval **15.001 sim s**, VO výpadok
+62.690–65.694 trval **3.004 sim s**. GPS outlier sa vyžiadal pri 57.690 sim s.
+Filter ani misia sa nereštartovali. Riadená výška je 2 m nad prvým odhadnutým
+originom, ktorého Z bolo −0.249724 m; cieľové Z je preto 1.75028 m. Šum
+počiatočného odhadu a chyba filtra sa prejavia aj na skutočnej výške. Tento beh
+nedokazuje presné držanie 2 m nad fyzickou podlahou.
+
+![Finálny let seed 175126841](results/final-seed175126841/flight.png)
+
+Aktuálna úprava vzletu bola zostavená a otestovaná na Jazzy: **24 testov**
+(11 vlastný Python, 3 C++, 10 učiteľské senzory), bez chýb. Čistý checkout
+commitu `76e3f79` na Ubuntu 22.04/Humble prešiel zostavením a **14 testami**
+(11 Python, 3 C++), [protokol](results/build-humble-final/verification.json).
+Nový C++ test overuje odovzdanie vzletu do riadenia rýchlosťou podľa odhadu.
+Úplný fyzikálny let na Humble ani na spolužiakovom PC tým nie je overený.
+
+### Predchádzajúci finálny beh — seed 123
+
 Runtime zdroje `03af5e047c19d683be8cca36e82970587ca7e2a2`, čistý checkout
 z GitHubu, Jazzy vo WSL2, **viditeľné Gazebo GUI**, nový seed 123.
 [Celý úspešný záznam a protokol](results/final-gui123/) obsahuje oba okruhy,

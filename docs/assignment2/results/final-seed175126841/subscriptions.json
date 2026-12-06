@@ -1,0 +1,54 @@
+{
+  "mission_control": [
+    [
+      "/clock",
+      [
+        "rosgraph_msgs/msg/Clock"
+      ]
+    ],
+    [
+      "/localization/estimate",
+      [
+        "nav_msgs/msg/Odometry"
+      ]
+    ],
+    [
+      "/mavros/state",
+      [
+        "mavros_msgs/msg/State"
+      ]
+    ],
+    [
+      "/parameter_events",
+      [
+        "rcl_interfaces/msg/ParameterEvent"
+      ]
+    ]
+  ],
+  "localization_estimator": [
+    [
+      "/clock",
+      [
+        "rosgraph_msgs/msg/Clock"
+      ]
+    ],
+    [
+      "/localization/gps",
+      [
+        "geometry_msgs/msg/PoseWithCovarianceStamped"
+      ]
+    ],
+    [
+      "/localization/imu",
+      [
+        "sensor_msgs/msg/Imu"
+      ]
+    ],
+    [
+      "/localization/vo",
+      [
+        "nav_msgs/msg/Odometry"
+      ]
+    ]
+  ]
+}

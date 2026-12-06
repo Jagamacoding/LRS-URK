@@ -1,0 +1,49 @@
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/logging/__init__.py:149: UserWarning: Cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/lrs/.ros/log/2026-12-06-12-20-24-006785-DESKTOP-SVOA7S0-756' -> '/home/lrs/.ros/log/latest'
+
+  warnings.warn(
+[INFO] [launch]: All log files can be found below /home/lrs/.ros/log/2026-12-06-12-20-24-006785-DESKTOP-SVOA7S0-756
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [estimator-1]: process started with pid [840]
+[INFO] [mission_node-2]: process started with pid [841]
+[mission_node-2] [INFO] [1796556024.553447257] [mission_control]: Localization mode: feedback only own estimate + MAVROS state; two ENU laps
+[estimator-1] [INFO] [1796556024.936895857] [localization_estimator]: Own ENU eight-state EKF; waiting for GPS average, VO yaw and gyro
+[estimator-1] [INFO] [1796556032.790281804] [localization_estimator]: Initialized from 15 GPS samples; position=[-7.00419024 13.14377411 -0.2497242 ]
+[estimator-1] [INFO] [1796556032.791355704] [localization_estimator]: gps: recovered/active
+[estimator-1] [INFO] [1796556032.791730204] [localization_estimator]: vo: recovered/active
+[estimator-1] [INFO] [1796556032.792138104] [localization_estimator]: imu: recovered/active
+[mission_node-2] [INFO] [1796556032.795319404] [mission_control]: Origin from first valid estimate: -7.004 13.144 -0.250
+[estimator-1] [WARN] [1796556069.215801051] [localization_estimator]: GPS rejected: NIS=26.671 > gate=16.266
+[mission_node-2] [INFO] [1796556071.378031636] [mission_control]: Localization goal 0/8: ENU -7.00 13.14 1.75
+[mission_node-2] [INFO] [1796556071.378110675] [mission_control]: State: SET_MODE
+[mission_node-2] [INFO] [1796556071.415561781] [mission_control]: State: ARM
+[mission_node-2] [INFO] [1796556074.215506299] [mission_control]: State: TAKEOFF
+[mission_node-2] [INFO] [1796556081.695680839] [mission_control]: Confirmed climb on own estimate; handing over to velocity control
+[mission_node-2] [INFO] [1796556086.295779808] [mission_control]: Localization goal 1/8: ENU -7.00 9.14 1.75
+[mission_node-2] [INFO] [1796556086.295921183] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796556102.585023982] [mission_control]: Localization goal 2/8: ENU -4.50 9.14 1.75
+[mission_node-2] [INFO] [1796556102.585099285] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796556107.302209800] [localization_estimator]: gps: timeout; predicting without updates
+[mission_node-2] [INFO] [1796556115.306645366] [mission_control]: Localization goal 3/8: ENU -4.50 13.14 1.75
+[mission_node-2] [INFO] [1796556115.306859161] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796556131.475803598] [mission_control]: Localization goal 4/8: ENU -7.00 13.14 1.75
+[mission_node-2] [INFO] [1796556131.476603421] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796556134.023163110] [localization_estimator]: gps: recovered/active
+[estimator-1] [WARN] [1796556141.007345401] [localization_estimator]: GPS rejected: NIS=84.838 > gate=16.266
+[mission_node-2] [INFO] [1796556145.036138553] [mission_control]: Localization goal 5/8: ENU -7.00 9.14 1.75
+[mission_node-2] [INFO] [1796556145.036310434] [mission_control]: State: NAVIGATE
+[estimator-1] [INFO] [1796556154.116563395] [localization_estimator]: vo: timeout; predicting without updates
+[estimator-1] [INFO] [1796556158.587781164] [localization_estimator]: vo: recovered/active
+[mission_node-2] [INFO] [1796556161.955224309] [mission_control]: Localization goal 6/8: ENU -4.50 9.14 1.75
+[mission_node-2] [INFO] [1796556161.955380402] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796556174.912518908] [mission_control]: Localization goal 7/8: ENU -4.50 13.14 1.75
+[mission_node-2] [INFO] [1796556174.912608700] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796556191.152466645] [mission_control]: Localization goal 8/8: ENU -7.00 13.14 1.75
+[mission_node-2] [INFO] [1796556191.153015710] [mission_control]: State: NAVIGATE
+[mission_node-2] [INFO] [1796556200.562857556] [mission_control]: State: LAND
+[mission_node-2] [INFO] [1796556224.671605864] [mission_control]: State: DONE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mission_node-2]: sending signal 'SIGINT' to process[mission_node-2]
+[INFO] [estimator-1]: sending signal 'SIGINT' to process[estimator-1]
+[mission_node-2] [INFO] [1796556228.370547771] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [mission_node-2]: process has finished cleanly [pid 841]
+[INFO] [estimator-1]: process has finished cleanly [pid 840]

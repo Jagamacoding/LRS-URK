@@ -45,7 +45,7 @@ Zdrojové súbory vrátane jednoduchých pomocných skriptov majú hlavičku pod
 pokynu v zadaní (`Copyright ... STU FEI URK`, `SPDX-License-Identifier: MIT`).
 Označenie opisuje pomoc pri tvorbe riešenia; študent musí odovzdanému kódu rozumieť.
 
-## Overené míľniky, 4. 12. 2026
+## Overené míľniky, 4.–6. 12. 2026
 
 - Ubuntu 24.04 vo WSL2, Jazzy, Gazebo Harmonic s GPU a ArduPilot SITL.
 - A1 krátky let a pristátie: [baseline](baseline/).
@@ -57,6 +57,10 @@ Označenie opisuje pomoc pri tvorbe riešenia; študent musí odovzdanému kódu
   [Výsledky, grafy a záznamy](validation.md).
 - Finálny GUI let z čistého checkoutu, seed 123: oba okruhy, všetky poruchy,
   pristátie a odzbrojenie za 84 sim s. Skutočný ROS replay tiež overený.
+- Finálny náhodný seed 175126841, viditeľné Gazebo so softvérovým vykresľovaním:
+  oba okruhy, GPS 15 s, VO 3 s, GPS outlier, pristátie a odzbrojenie za
+  78.012 sim s. [Záznam a presné metriky](validation.md#finálny-overený-systém).
+  Aktuálne zostavenie a testy: Jazzy 24, Humble 14, bez chýb.
 
 | Meranie | Seed 42 | Seed 73 |
 |---|---:|---:|

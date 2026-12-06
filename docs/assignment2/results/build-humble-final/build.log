@@ -1,0 +1,11 @@
+Starting >>> lrs_assignment1
+--- stderr: lrs_assignment1
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+---
+Finished <<< lrs_assignment1 [1min 11s]
+Starting >>> lrs_localization
+Finished <<< lrs_localization [1.53s]
+
+Summary: 2 packages finished [1min 13s]
+  1 package had stderr output: lrs_assignment1

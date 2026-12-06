@@ -42,6 +42,9 @@ Dvojklikni na **`Spustit-A2.cmd`**. Je to lokálna kópia verzovaného
 [tools/Run-A2.cmd](../../tools/Run-A2.cmd), pripravená pre tento PC.
 Používa distribúciu WSL `LRS`, používateľa `lrs` a workspace `/home/lrs/lrs_ws`.
 Na inom Windows PC tieto cesty a nainštalované prostredie automaticky nevzniknú.
+Dvojklikový spúšťač používa softvérové vykresľovanie `llvmpipe`, overené na tomto
+PC pri finálnom viditeľnom lete. Fyzika a senzory ostávajú rovnaké. Bežný Linux
+postup nižšie používa predvolené vykresľovanie systému.
 
 Otvorí sa Gazebo a spustí sa úplná misia so seedom 42, vrátane výpadku GPS,
 VO a GPS outlieru. Najskôr sa inicializujú senzory a autopilot; dron preto
@@ -63,6 +66,9 @@ V PowerShelli spusti jeden z nasledujúcich príkazov:
 
 # Úplný test s poruchami a iným seedom:
 & "C:\Users\mrkva\Desktop\skola new\Ing\3. semester\LRS\setup\Spustit-A2.ps1" -Seed 123
+
+# Viditeľný test so softvérovým vykresľovaním, overený na tomto PC:
+& "C:\Users\mrkva\Desktop\skola new\Ing\3. semester\LRS\setup\Spustit-A2.ps1" -Seed 175126841 -SoftwareRendering
 
 # Rovnaký test bez grafického okna Gazeba:
 & "C:\Users\mrkva\Desktop\skola new\Ing\3. semester\LRS\setup\Spustit-A2.ps1" -Seed 73 -Headless

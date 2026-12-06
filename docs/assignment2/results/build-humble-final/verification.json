@@ -1,0 +1,70 @@
+{
+  "commit": "76e3f79d5e0eddbb88c98352b94139bf81d5065a",
+  "git_status": "",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "os_release": {
+    "NAME": "Ubuntu",
+    "ID": "ubuntu",
+    "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+    "VERSION_ID": "22.04",
+    "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+    "VERSION_CODENAME": "jammy",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "jammy"
+  },
+  "ros_distro": "humble",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "python_executable": "/home/jakub/lrs-a2-verify-env/bin/python",
+  "numpy": "2.2.6",
+  "packages": [
+    "lrs_assignment1",
+    "lrs_localization"
+  ],
+  "symlink_install": false,
+  "steps": [
+    {
+      "step": "build",
+      "command": [
+        "/home/jakub/lrs-a2-verify-env/bin/python",
+        "/usr/bin/colcon",
+        "build",
+        "--packages-select",
+        "lrs_assignment1",
+        "lrs_localization",
+        "--executor",
+        "sequential"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "test",
+      "command": [
+        "/home/jakub/lrs-a2-verify-env/bin/python",
+        "/usr/bin/colcon",
+        "test",
+        "--packages-select",
+        "lrs_assignment1",
+        "lrs_localization",
+        "--event-handlers",
+        "console_direct+"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "results",
+      "command": [
+        "/home/jakub/lrs-a2-verify-env/bin/python",
+        "/usr/bin/colcon",
+        "test-result",
+        "--verbose"
+      ],
+      "returncode": 0
+    }
+  ],
+  "passed": true,
+  "test_summary": "Summary: 14 tests, 0 errors, 0 failures, 0 skipped\n"
+}
