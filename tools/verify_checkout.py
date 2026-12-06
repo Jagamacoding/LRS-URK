@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Build and test a checkout, preserving exact commands and environment evidence."""
 import argparse
 import json

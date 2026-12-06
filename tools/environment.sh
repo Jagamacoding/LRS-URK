@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 # Source in each terminal. All locations can be overridden before sourcing.
 export LRS_URK_DIR="${LRS_URK_DIR:-$HOME/LRS-URK}"
 export ARDUPILOT_DIR="${ARDUPILOT_DIR:-$HOME/ardupilot}"

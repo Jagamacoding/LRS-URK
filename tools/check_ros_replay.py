@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Exercise the documented ROS replay with only public sensors and /clock."""
 import argparse
 import json

@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2026 STU FEI URK
+REM SPDX-License-Identifier: MIT
 setlocal
 set "WSL_UTF8=1"
 echo Spustam Gazebo a automaticku misiu zadania 2 so vsetkymi poruchami.

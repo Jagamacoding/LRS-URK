@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
+# AI assistance: simulation orchestration, mission checks and fault scheduling.
 """Reproducible simulation experiment; control never reads truth or MAVROS pose."""
 import argparse
 import datetime

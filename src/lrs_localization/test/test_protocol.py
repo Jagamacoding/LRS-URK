@@ -1,3 +1,5 @@
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 import math
 import pytest
 from geometry_msgs.msg import PoseWithCovarianceStamped

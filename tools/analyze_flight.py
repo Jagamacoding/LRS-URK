@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
+# AI assistance: offline flight and localization evaluation.
 """Evaluate recorded flight after shutdown; no ROS publishers or feedback path."""
 import argparse
 import csv

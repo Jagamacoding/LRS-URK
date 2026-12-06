@@ -1,3 +1,5 @@
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 from glob import glob
 from setuptools import find_packages, setup
 

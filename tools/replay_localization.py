@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
+# AI assistance: timestamped offline replay of the own EKF.
 """Offline estimator reads ONLY sensor topics; evaluation is a separate program."""
 import argparse
 import csv

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
+# AI assistance: public sensor validation and measurement extraction.
 """Validate the public sensor contract, without reading any truth or MAVROS pose."""
 from dataclasses import dataclass
 import math

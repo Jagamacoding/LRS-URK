@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Copy explicit evidence from an ignored run; keep large raw logs out of git."""
 import argparse
 from pathlib import Path

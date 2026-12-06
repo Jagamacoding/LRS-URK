@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Compare valid public sensor fields over the same stationary time interval."""
 import argparse
 import hashlib

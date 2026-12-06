@@ -1,3 +1,5 @@
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Read-only student callbacks for the three allowed public sensors."""
 import json
 import rclpy

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Offline evaluation only: truth never goes back to the estimator/controller."""
 import argparse
 import json

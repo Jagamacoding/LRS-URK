@@ -1,3 +1,6 @@
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
+# AI assistance: eight-state EKF design and implementation.
 """Own eight-state EKF. No ROS, truth, simulator parameters, or navigation library."""
 from dataclasses import dataclass
 import heapq

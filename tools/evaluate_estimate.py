@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 STU FEI URK
+# SPDX-License-Identifier: MIT
 """Separate offline truth comparison. No publishers and no estimator feedback."""
 import argparse
 import json
