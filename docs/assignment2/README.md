@@ -37,13 +37,9 @@ aj [ručné spustenie po termináloch](running.md#7-ručné-spustenie-po-termin�
 
 ## Použitie AI a pôvod kódu
 
-Nové časti A2 vznikali s rozsiahlym využitím AI (Codex): návrh a implementácia
-EKF, ROS rozhrania, rozšírenie controlleru, testy, podporné nástroje a dokumentácia.
-Existujúci základ A1 a učiteľský simulátor zostávajú odlíšené od týchto zásahov;
-pri `mission_node.cpp` označenie spresňuje rozšírenie režimom A2.
-Zdrojové súbory vrátane jednoduchých pomocných skriptov majú hlavičku podľa
-pokynu v zadaní (`Copyright ... STU FEI URK`, `SPDX-License-Identifier: MIT`).
-Označenie opisuje pomoc pri tvorbe riešenia; študent musí odovzdanému kódu rozumieť.
+Súbory s prispením AI majú hlavičku podľa pokynu v zadaní
+(`Copyright ... STU FEI URK`, `SPDX-License-Identifier: MIT`).
+Študent musí odovzdanému kódu rozumieť a vedieť ho vysvetliť.
 
 ## Overené míľniky, 4.–6. 12. 2026
 

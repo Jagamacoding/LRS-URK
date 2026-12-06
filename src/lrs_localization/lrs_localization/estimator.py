@@ -1,6 +1,5 @@
 # Copyright (c) 2026 STU FEI URK
 # SPDX-License-Identifier: MIT
-# AI assistance: ROS adapter and asynchronous fusion integration.
 """Live ROS adapter. Its only measurement subscriptions are the three public sensors."""
 import json
 import math

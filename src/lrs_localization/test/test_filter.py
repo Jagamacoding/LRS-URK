@@ -1,6 +1,5 @@
 # Copyright (c) 2026 STU FEI URK
 # SPDX-License-Identifier: MIT
-# AI assistance: EKF, Jacobian, timestamp and fault regression tests.
 import math
 import numpy as np
 import pytest

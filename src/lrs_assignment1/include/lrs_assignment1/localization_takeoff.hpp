@@ -1,6 +1,5 @@
 // Copyright (c) 2026 STU FEI URK
 // SPDX-License-Identifier: MIT
-// AI assistance: confirmed-climb handover for the A2 controller.
 #pragma once
 #include <cmath>
 

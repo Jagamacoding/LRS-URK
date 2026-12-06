@@ -1,6 +1,5 @@
 // Copyright (c) 2026 STU FEI URK
 // SPDX-License-Identifier: MIT
-// AI assistance: regression tests for estimated-height takeoff handover.
 #include "lrs_assignment1/localization_takeoff.hpp"
 #include <iostream>
 #include <stdexcept>

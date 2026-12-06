@@ -1,6 +1,5 @@
 // Copyright (c) 2026 STU FEI URK
 // SPDX-License-Identifier: MIT
-// AI assistance: A2 localization-mode extension; existing A1 base retained.
 #include "lrs_assignment1/astar_planner.hpp"
 #include "lrs_assignment1/flight_path_guard.hpp"
 #include "lrs_assignment1/mission_file.hpp"
