@@ -292,6 +292,9 @@ Tieto príkazy spúšťaj jednotlivo, po dokončení predchádzajúceho behu.
 Linux spúšťač zapína poruchy **iba s `--faults`**; bez `--gui` beží Gazebo
 ako server bez okna. Rovnaký seed sa automaticky odovzdá svetu aj senzorom.
 Skript začne s čerstvým SITL nastavením v novom priečinku a ukladá celý priebeh.
+Pri `--gui` použije aj našu prezentačnú konfiguráciu kamery
+`src/lrs_localization/config/mission_gui.config`, ktorá zaberá oblasť letu.
+Mení iba zobrazenie, nie svet, šum senzorov alebo riadenie.
 
 `source tools/environment.sh` načíta ROS a náš install, nastaví zdroje/modely,
 plugin, ROS/Gazebo doménu a jedno vlákno pre malé NumPy matice. Pri iných cestách

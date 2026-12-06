@@ -4,6 +4,7 @@
 #include "lrs_assignment1/astar_planner.hpp"
 #include "lrs_assignment1/flight_path_guard.hpp"
 #include "lrs_assignment1/mission_file.hpp"
+#include "lrs_assignment1/localization_takeoff.hpp"
 #include <rclcpp/rclcpp.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
@@ -78,6 +79,7 @@ class MissionNode : public rclcpp::Node {
   bool localization_=false, origin_captured_=false;
   double estimate_stamp_=-1e9, origin_stamp_=0, localization_kp_=1.2, localization_kd_=0.25, startup_wait_=20;
   double localization_state_sim_at_=-1e9;
+  mission::TakeoffHandover localization_takeoff_handover_;
   static double clockSeconds() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
   }
@@ -171,6 +173,8 @@ class MissionNode : public rclcpp::Node {
     takeoff_client_->async_send_request(r,[this](rclcpp::Client<Tol>::SharedFuture f) {
       std::lock_guard<std::recursive_mutex> lock(mutex_); pending_=false;
       auto response=f.get(); takeoff_accepted_=response->success;
+      if(localization_ && response->success)
+        localization_takeoff_handover_.accepted(now().seconds(),position_.z);
       if(!response->success) stop("Takeoff rejected, MAV_RESULT="+std::to_string(response->result),true);
     });
   }
@@ -462,7 +466,12 @@ class MissionNode : public rclcpp::Node {
         break;
       case Stage::TAKEOFF:
         takeoff();
-        publish_=takeoff_accepted_ && position_.z>launch_.z+0.25;
+        {
+          const bool previous_publish=publish_;
+          publish_=takeoff_accepted_ && localization_takeoff_handover_.update(sim,position_.z,velocity_.z);
+          if(publish_ && !previous_publish)
+            RCLCPP_INFO(get_logger(),"Confirmed climb on own estimate; handing over to velocity control");
+        }
         if(publish_ && reached(hard_,true)) localizationNext();
         break;
       case Stage::NAVIGATE:

@@ -146,8 +146,13 @@ Reštart simulácie vyžaduje reštart uzlov; čas sa nesmie ticho preklopiť a 
 
 Controller zachytí **prvý platný odhad** ako origin; neskoršie korekcie ho
 neposúvajú. Počká 20 simulačných sekúnd pre inicializáciu autopilota, prejde
-GUIDED → ARM → TAKEOFF. Zdieľaný CommandTOL požiada vzlet do 2 m. Po prvom
-odhade stúpania nad 0,25 m preberá riadenie rýchlosťou z nášho odhadu.
+GUIDED → ARM → TAKEOFF. Zdieľaný CommandTOL požiada vzlet do 2 m. Pri jeho
+prijatí zachytíme aktuálny odhad výšky pre potvrdenie stúpania, oddelene od
+nemenného prvého mission originu. Rýchlostné riadenie preberá až po najmenej
+2 simulačných sekundách, vzostupe o viac než 0,25 m oproti tomuto aktuálnemu
+odhadu a kladnej vertikálnej rýchlosti nad 0,08 m/s trvajúcej aspoň 0,2 sim s.
+Potvrdenie zostáva zapamätané aj pri následnom brzdení. Tým nemôže samotná
+korekcia počiatočnej GPS výšky predčasne nahradiť vzletový príkaz.
 Nasleduje presne dvakrát `(0,−4),(2.5,−4),(2.5,0),(0,0)` relatívne ENU
 vo výške origin.z + 2 m. A1 indoor transformácia mapy sa tu nepoužíva.
 

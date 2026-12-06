@@ -214,10 +214,12 @@ def main():
     manifest['source_sha256'] = {
         str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in [root/'src/lrs_assignment1/src/mission_node.cpp',
+                     root/'src/lrs_assignment1/include/lrs_assignment1/localization_takeoff.hpp',
                      root/'src/lrs_localization/lrs_localization/filter.py',
                      root/'src/lrs_localization/lrs_localization/estimator.py',
                      root/'src/lrs_localization/lrs_localization/protocol.py',
-                     root/'src/lrs_localization/config/filter.yaml', Path(__file__).resolve()]}
+                     root/'src/lrs_localization/config/filter.yaml',
+                     root/'src/lrs_localization/config/mission_gui.config', Path(__file__).resolve()]}
     manifest['filter_parameters'] = yaml.safe_load((root/'src/lrs_localization/config/filter.yaml').read_text())
     manifest['ros_distro'] = os.environ.get('ROS_DISTRO')
     manifest['external_revisions'] = {
@@ -262,6 +264,8 @@ def main():
         gz = ['gz', 'sim', '-r', '-v', '3', '--seed', str(args.seed)]
         if not args.gui:
             gz.append('-s')
+        else:
+            gz += ['--gui-config', str(root/'src/lrs_localization/config/mission_gui.config')]
         start('gazebo', gz+[str(teacher/'worlds/fei_lrs_gazebo_localization.world')])
         start('sitl', [str(ardupilot/'build/sitl/bin/arducopter'), '-S', '-I0', '--model', 'JSON', '--speedup', '1',
                        '--defaults', f'{ardupilot}/Tools/autotest/default_params/copter.parm,{ardupilot}/Tools/autotest/default_params/gazebo-iris.parm',
