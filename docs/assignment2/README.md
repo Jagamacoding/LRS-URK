@@ -30,8 +30,9 @@ python3 tools/localization_experiment.py --seed 42 --mission --faults --gui
 ```
 
 Bez `--faults` sa vykoná normálny let. Na tomto PC vo WSL je workspace
-`/home/lrs/lrs_ws` a pri priamom Linux spustení treba aj `export GALLIUM_DRIVER=d3d12`;
-na natívnom Linuxe sa tento driver nenastavuje. Samostatný návod vysvetľuje
+`/home/lrs/lrs_ws`; pripravený PowerShell spúšťač používa kompatibilný GPU viewer
+alebo odľahčené softvérové vykresľovanie. Na natívnom Linuxe sa WSL/D3D12 voľby
+nenastavujú. Samostatný návod vysvetľuje
 [prípravu a zostavenie](running.md#5-stiahnutie-a-zostavenie-riešenia)
 aj [ručné spustenie po termináloch](running.md#7-ručné-spustenie-po-termináloch).
 
@@ -41,7 +42,7 @@ Súbory s prispením AI majú hlavičku podľa pokynu v zadaní
 (`Copyright ... STU FEI URK`, `SPDX-License-Identifier: MIT`).
 Študent musí odovzdanému kódu rozumieť a vedieť ho vysvetliť.
 
-## Overené míľniky, 4.–6. 12. 2026
+## Overené míľniky, 4.–7. 12. 2026
 
 - Ubuntu 24.04 vo WSL2, Jazzy, Gazebo Harmonic s GPU a ArduPilot SITL.
 - A1 krátky let a pristátie: [baseline](baseline/).
@@ -61,6 +62,10 @@ Súbory s prispením AI majú hlavičku podľa pokynu v zadaní
   Nové úplné poruchové lety seed 42, 175126841 a náhodný 24370760 úspešne
   pristáli; priemerné skutočné výšky 1.873 / 2.194 / 2.064 m. Posledný beh
   bol viditeľný v Gazebe. [Presné metriky a hranice riešenia](validation.md#finálny-overený-systém).
+- Kompatibilné GPU spúšťanie vo WSL: samostatný Ogre 1 / D3D12 viewer a
+  pôvodný Ogre 2 senzorový server na CPU. [Úplný let seed 150](results/gpu-compatibility-seed150/)
+  dokončil oba okruhy aj poruchové skúšky, pristál a odzbrojil sa; runtime
+  8456496, 81.024 sim s, priemerná skutočná výška 1.968 m, RMSE 0.171 m.
 
 | Meranie | Seed 42 | Seed 73 |
 |---|---:|---:|

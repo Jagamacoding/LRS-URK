@@ -1,0 +1,320 @@
+{
+  "seed": 150,
+  "stationary_only": false,
+  "scenario": "mission-faults",
+  "source_commit": "8456496cd432d09acc521915ce94cb0152ff7e3f",
+  "git_status": "",
+  "started": "2026-12-07T10:55:29.307040+01:00",
+  "source_sha256": {
+    "src/lrs_assignment1/src/mission_node.cpp": "fcb33c3129a3d23339c39dec07df70d398cbdc08c038d4c6f4a023fffa5a9a06",
+    "src/lrs_assignment1/include/lrs_assignment1/localization_takeoff.hpp": "adebe11eaff2b88ee3a2ae1f5e839671f4c8a97c57129e965bd8138e0aee9106",
+    "src/lrs_localization/lrs_localization/filter.py": "228fb97a77256fe86fdce18c7c2242a926eb81d707694f9d031f0fa77c62af5a",
+    "src/lrs_localization/lrs_localization/estimator.py": "7304b2e81f9ab0f67ba0d93e252d72d747fb5e2d9b176eea739ab6d354b35860",
+    "src/lrs_localization/lrs_localization/protocol.py": "b1c6a1acb1cc54166f2469848ba158b6ec694b2dbdc340ea9bd4c019e7c4fef5",
+    "src/lrs_localization/config/filter.yaml": "2670a3d165bc510659b2cdf9ab57b0d420d580e1221209714ea8e7011bfa68df",
+    "src/lrs_localization/config/mission_gui.config": "260631b26d0588f8055fa4f0f2aaa4a24e6317a13808773192ffbd313ee515ab",
+    "tools/localization_experiment.py": "bee268780bf14e149d56c1598f7fc369fa99802e77f03666f58a160948a518dc"
+  },
+  "filter_parameters": {
+    "localization_estimator": {
+      "ros__parameters": {
+        "use_sim_time": true,
+        "acceleration_psd_xy": 0.01,
+        "acceleration_psd_z": 0.01,
+        "position_psd": 0.0025,
+        "yaw_psd": 1e-05,
+        "bias_psd": 1e-08,
+        "gps_gate": 16.266236,
+        "vo_velocity_floor": 0.0036,
+        "vo_yaw_floor": 0.0001,
+        "initial_position_floor": 0.04,
+        "initial_velocity_variance": 0.25,
+        "initial_yaw_variance": 0.01,
+        "initial_bias_variance": 0.0025,
+        "initial_gps_samples": 100,
+        "reorder_seconds": 0.05
+      }
+    }
+  },
+  "ros_distro": "jazzy",
+  "rendering_environment": {
+    "GALLIUM_DRIVER": "llvmpipe",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "4"
+  },
+  "gui_engine": "ogre",
+  "gpu_gui": true,
+  "external_revisions": {
+    "teacher": "3ae12cf9086f1cf3eb7f419b107fe487b98fc847",
+    "ardupilot": "1511f27194f1dcc3728270883047bdf022b3fd53",
+    "ardupilot_gazebo": "cc0290d964dfa373531963a8fc39093a0836af0a"
+  },
+  "gui_rendering_environment": {
+    "GALLIUM_DRIVER": "d3d12",
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "LP_NUM_THREADS": null
+  },
+  "events": [
+    {
+      "sim_time": 1.008,
+      "wall_elapsed_seconds": 5.685836122000012,
+      "phase": "AUTONOMOUS_MISSION"
+    },
+    {
+      "sim_time": 39.871,
+      "wall_elapsed_seconds": 96.53007219400001,
+      "phase": "GOAL",
+      "waypoint": 0,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -6.98331,
+        13.0106,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 39.871,
+      "wall_elapsed_seconds": 96.53074109900001,
+      "phase": "MISSION_SET_MODE"
+    },
+    {
+      "sim_time": 39.881,
+      "wall_elapsed_seconds": 96.569041761,
+      "phase": "MISSION_ARM"
+    },
+    {
+      "sim_time": 41.043,
+      "wall_elapsed_seconds": 99.72984648800002,
+      "phase": "MISSION_TAKEOFF"
+    },
+    {
+      "sim_time": 48.239000000000004,
+      "wall_elapsed_seconds": 116.52964523700001,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 48.239000000000004,
+      "wall_elapsed_seconds": 116.52991943,
+      "phase": "GOAL",
+      "waypoint": 1,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -6.98331,
+        9.01059,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 57.132000000000005,
+      "wall_elapsed_seconds": 138.81242114500003,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 57.132000000000005,
+      "wall_elapsed_seconds": 138.81320387899996,
+      "phase": "GOAL",
+      "waypoint": 2,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -4.48331,
+        9.01059,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 58.133,
+      "wall_elapsed_seconds": 141.20846548400004,
+      "phase": "GPS_OFF"
+    },
+    {
+      "sim_time": 63.188,
+      "wall_elapsed_seconds": 153.48940939700003,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 63.188,
+      "wall_elapsed_seconds": 153.48991513400006,
+      "phase": "GOAL",
+      "waypoint": 3,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -4.48331,
+        13.0106,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 72.069,
+      "wall_elapsed_seconds": 178.48903749800002,
+      "phase": "GOAL",
+      "waypoint": 4,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -6.98331,
+        13.0106,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 72.069,
+      "wall_elapsed_seconds": 178.49006020900003,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 73.13600000000001,
+      "wall_elapsed_seconds": 181.43487985800004,
+      "phase": "GPS_ON",
+      "duration_sim_seconds": 15.003000000000007
+    },
+    {
+      "sim_time": 76.137,
+      "wall_elapsed_seconds": 189.425837925,
+      "phase": "GPS_OUTLIER"
+    },
+    {
+      "sim_time": 78.23400000000001,
+      "wall_elapsed_seconds": 194.36993071999996,
+      "phase": "GOAL",
+      "waypoint": 5,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -6.98331,
+        9.01059,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 78.23400000000001,
+      "wall_elapsed_seconds": 194.37073144299995,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 81.138,
+      "wall_elapsed_seconds": 202.11768786200003,
+      "phase": "VO_OFF"
+    },
+    {
+      "sim_time": 84.13900000000001,
+      "wall_elapsed_seconds": 210.068348818,
+      "phase": "VO_ON",
+      "duration_sim_seconds": 3.0010000000000048
+    },
+    {
+      "sim_time": 87.39800000000001,
+      "wall_elapsed_seconds": 218.12930103199994,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 87.39800000000001,
+      "wall_elapsed_seconds": 218.12995988,
+      "phase": "GOAL",
+      "waypoint": 6,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -4.48331,
+        9.01059,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 93.43,
+      "wall_elapsed_seconds": 231.28890389699995,
+      "phase": "GOAL",
+      "waypoint": 7,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -4.48331,
+        13.0106,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 93.43,
+      "wall_elapsed_seconds": 231.28949798999997,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 102.616,
+      "wall_elapsed_seconds": 251.00908398399997,
+      "phase": "MISSION_NAVIGATE"
+    },
+    {
+      "sim_time": 102.616,
+      "wall_elapsed_seconds": 251.00952339000003,
+      "phase": "GOAL",
+      "waypoint": 8,
+      "origin": [
+        -6.98331,
+        13.0106,
+        0.0637358
+      ],
+      "target": [
+        -6.98331,
+        13.0106,
+        2.06374
+      ]
+    },
+    {
+      "sim_time": 108.736,
+      "wall_elapsed_seconds": 264.24880008499997,
+      "phase": "MISSION_LAND"
+    },
+    {
+      "sim_time": 122.06700000000001,
+      "wall_elapsed_seconds": 292.490632399,
+      "phase": "MISSION_DONE"
+    },
+    {
+      "sim_time": 122.06700000000001,
+      "wall_elapsed_seconds": 292.49171425199995,
+      "phase": "DONE"
+    }
+  ],
+  "final_armed": false,
+  "last_sim_time": 123.06700000000001,
+  "process_exit_codes": {
+    "recorder": 0,
+    "sensors": 0,
+    "monitor": 0,
+    "mission": 0,
+    "gazebo": 0,
+    "gazebo_gui": 0,
+    "sitl": -2,
+    "mavros": 0
+  },
+  "passed": true,
+  "ended": "2026-12-07T11:00:26.910502+01:00",
+  "wall_duration_seconds": 297.62974996599996
+}

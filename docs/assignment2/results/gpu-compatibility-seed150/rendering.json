@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-07T11:01:20.0083507+01:00",
+  "gui_engine": "ogre",
+  "gui_renderer": "10:55:31: GL_RENDERER = D3D12 (AMD Radeon RX 6600M)",
+  "sensor_engine": "ogre2",
+  "sensor_renderer": "10:55:32: GL_RENDERER = llvmpipe (LLVM 20.1.2, 256 bits)",
+  "software_threads": 4,
+  "gui_anti_aliasing": 0,
+  "gpu_driver_version": "32.0.21045.29003",
+  "new_windows_display_driver_reset_events": 0,
+  "timing_metric": "Whole experiment wall-clock seconds, including startup and cleanup; not GUI FPS",
+  "runs": [
+    {
+      "mode": "original software",
+      "run": "mission-faults-s150-20261207-100641",
+      "wall_seconds": 491.763009415,
+      "manifest_file": "software-original-manifest.json"
+    },
+    {
+      "mode": "optimized software",
+      "run": "render-sw-optimized-s150",
+      "wall_seconds": 332.659110835,
+      "manifest_file": "software-optimized-manifest.json"
+    },
+    {
+      "mode": "compatible GPU",
+      "run": "mission-faults-s150-20261207-105529",
+      "wall_seconds": 297.629749966,
+      "manifest_file": "manifest.json"
+    }
+  ],
+  "note": "Separate successful runs with seed 150; host load, viewport size and manual camera movement can affect timings."
+}

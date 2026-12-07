@@ -42,9 +42,18 @@ Dvojklikni na **`Spustit-A2.cmd`**. Je to lokálna kópia verzovaného
 [tools/Run-A2.cmd](../../tools/Run-A2.cmd), pripravená pre tento PC.
 Používa distribúciu WSL `LRS`, používateľa `lrs` a workspace `/home/lrs/lrs_ws`.
 Na inom Windows PC tieto cesty a nainštalované prostredie automaticky nevzniknú.
-Dvojklikový spúšťač používa softvérové vykresľovanie `llvmpipe`, overené na tomto
-PC pri finálnom viditeľnom lete. Fyzika a senzory ostávajú rovnaké. Bežný Linux
-postup nižšie používa predvolené vykresľovanie systému.
+Dvojklikový spúšťač používa kompatibilný GPU režim opísaný nižšie.
+Bežný Linux postup v časti 6 používa predvolené vykresľovanie systému.
+
+PowerShell spúšťač bez `-SoftwareRendering` aj dvojklikový spúšťač používajú na tomto WSL PC
+**kompatibilný GPU režim**: samostatné okno Gazeba kreslí **Ogre 1 cez D3D12**,
+zatiaľ čo server s pôvodnými učiteľskými senzormi používa **Ogre 2 cez llvmpipe**.
+Tým sa oddelí vykresľovanie obrazu od servera. `-SoftwareRendering` ponechá
+celé Gazebo na CPU. V oboch prípadoch sa použijú štyri llvmpipe vlákna pre
+softvérovú časť a vypnuté vyhladzovanie GUI (`anti_aliasing=0`). Tento parameter
+je podporovaný [API MinimalScene 8](https://gazebosim.org/api/gui/8/classplugins_1_1MinimalScene.html).
+Profil žiada okno 900 × 600; maximalizácia môže zvýšiť záťaž softvérového zobrazenia.
+Učiteľský svet, fyzika, merania, šum a riadenie sa týmito voľbami nemenia.
 
 Otvorí sa Gazebo a spustí sa úplná misia so seedom 42, vrátane výpadku GPS,
 VO a GPS outlieru. Najskôr sa inicializujú senzory a autopilot; dron preto
@@ -75,6 +84,21 @@ V PowerShelli spusti jeden z nasledujúcich príkazov:
 ```
 
 Predvolený PowerShell spúšťač poruchy zapína; `-NoFaults` ich vypne.
+V konzole vypíše aj zvolený režim zobrazenia. Kompatibilná GPU cesta pri priamom
+spustení vo WSL zodpovedá týmto prepínačom:
+
+```bash
+cd /home/lrs/lrs_ws
+source tools/environment.sh
+LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe LP_NUM_THREADS=4 \
+  python3 tools/localization_experiment.py --seed 42 --mission --faults --gui \
+  --gpu-gui --gui-engine ogre
+```
+
+`--gpu-gui` je voľba pre WSL/D3D12 a vyžaduje `--gui`. Na natívnom Linuxe
+použi bežný postup v časti 6, bez tohto prepínača. `--gui-engine` mení iba
+vykresľovač okna; učiteľský senzorový render engine zostáva pôvodný.
+
 Zdroj je v [tools/Run-A2.ps1](../../tools/Run-A2.ps1). Ak lokálna kópia chýba,
 vytvor ju z dostupného WSL workspace:
 
@@ -487,6 +511,7 @@ runs/mission-faults-s42-20261205-120000/
 ├── mission.log              estimator a controller
 ├── sensors.log, monitor.log senzory a ich kontroly
 ├── gazebo.log, sitl.log, mavros.log
+├── gazebo_gui.log           samostatný GPU viewer, iba v kompatibilnom režime
 ├── subscriptions.json       odbery estimatora a controlleru počas letu
 └── bag/                     metadata.yaml a zaznamenané ROS správy
 ```

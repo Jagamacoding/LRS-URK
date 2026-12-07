@@ -2,6 +2,36 @@
 
 ## Finálny overený systém
 
+### Kompatibilné GPU spúšťanie vo WSL — 7. 12. 2026
+
+[Úplný viditeľný let so seedom 150](results/gpu-compatibility-seed150/) používa
+čistý runtime commit `8456496cd432d09acc521915ce94cb0152ff7e3f`. Okno Gazeba beží
+v samostatnom procese cez **Ogre 1 / D3D12 / AMD Radeon RX 6600M**. Pôvodný
+učiteľský senzorový server zostáva na **Ogre 2 / llvmpipe**, so štyrmi vláknami.
+GUI má vypnuté vyhladzovanie. Odhad, riadiaci zákon, svet a korupcia senzorov
+sa oproti predchádzajúcemu riešeniu nezmenili.
+
+Let dokončil ciele 0–8, GPS/VO výpadky, odmietnutie outlieru a pristátie:
+**DONE, disarmed**, 81.024 sim s od vzletu, priemerná skutočná výška 1.968 m,
+maximum 2.142 m, priestorová RMSE 0.171 m. Samostatný GUI proces skončil
+s kódom 0. Počas testu nebol zaznamenaný žiadny nový Windows Display event 4101
+(reset ovládača); vykreslený obraz bol skontrolovaný a zostal čitateľný.
+[Protokol vykresľovačov a časov](results/gpu-compatibility-seed150/rendering.json)
+obsahuje skutočné GL_RENDERER reťazce oboch procesov.
+
+| Režim na tomto PC, seed 150 | Celý experiment [reálne s] |
+|---|---:|
+| Pôvodné softvérové vykresľovanie | 491.763 |
+| Odľahčené softvérové vykresľovanie | 332.659 |
+| Kompatibilný GPU viewer | 297.630 |
+
+Ide o samostatné úspešné behy; zaťaženie PC, veľkosť okna a ručný pohyb kamery
+ovplyvňujú čas. Tabuľka nepredstavuje meranie FPS ani garantovaný výkon.
+Windows spúšťače teraz predvolene používajú kompatibilný GPU viewer;
+`-SoftwareRendering` zostáva alternatíva. Bežný natívny Linux postup sa nemení.
+Po úprave prebehlo aj zostavenie balíka a všetkých **24 testov na Jazzy**
+bez chýb; [výpis testov](results/gpu-compatibility-seed150/test-results.log).
+
 ### Dlhšia inicializácia originu — finálna úprava 6. 12. 2026
 
 Runtime commit **`718e160585cc54cfe8e17a9f811cb08f4e569b03`** priemeruje pred prvým
