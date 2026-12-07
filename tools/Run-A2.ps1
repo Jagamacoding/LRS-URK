@@ -11,10 +11,13 @@ param(
 
 # Windows convenience launcher for this PC; portable Linux instructions are in docs.
 $env:WSL_UTF8 = '1'
-$launchScript = 'set -e; cd "$1"; source tools/environment.sh; if [[ "$2" == "software" ]]; then export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe LP_NUM_THREADS=2; else export GALLIUM_DRIVER="${GALLIUM_DRIVER:-d3d12}"; fi; shift 2; exec python3 tools/localization_experiment.py "$@"'
-$renderMode = if ($SoftwareRendering) { 'software' } else { 'default' }
-$launchArguments = @('-d', $Distro, '-u', 'lrs', '--exec', 'bash', '-lc', $launchScript, '--', $Workspace, $renderMode, '--seed', "$Seed", '--mission')
+$launchScript = 'set -e; cd "$1"; source tools/environment.sh; export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe LP_NUM_THREADS=4; shift; exec python3 tools/localization_experiment.py "$@"'
+$launchArguments = @('-d', $Distro, '-u', 'lrs', '--exec', 'bash', '-lc', $launchScript, '--', $Workspace, '--seed', "$Seed", '--mission')
 if (-not $Headless) { $launchArguments += '--gui' }
+if (-not $Headless -and -not $SoftwareRendering) { $launchArguments += @('--gpu-gui', '--gui-engine', 'ogre') }
 if (-not $NoFaults) { $launchArguments += '--faults' }
+if ($Headless) { Write-Host 'Zobrazenie: bez grafickeho okna.' }
+elseif ($SoftwareRendering) { Write-Host 'Zobrazenie: CPU, odlahcene softverove vykreslovanie.' }
+else { Write-Host 'Zobrazenie: GPU, kompatibilny rezim Ogre 1; senzorovy server CPU.' }
 & wsl @launchArguments
 exit $LASTEXITCODE

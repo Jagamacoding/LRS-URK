@@ -190,6 +190,10 @@ def main():
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--stationary-only', action='store_true')
     parser.add_argument('--gui', action='store_true')
+    parser.add_argument('--gui-engine', choices=['ogre', 'ogre2'], default='ogre2',
+                        help='Display renderer only; the teacher sensor renderer is unchanged')
+    parser.add_argument('--gpu-gui', action='store_true',
+                        help='WSL compatibility: separate D3D12 GUI and software-rendered server')
     parser.add_argument('--mission', action='store_true', help='Own EKF and autonomous two-lap controller')
     parser.add_argument('--faults', action='store_true', help='Live teacher GPS/VO/outlier services during mission')
     parser.add_argument('--output', type=Path)
@@ -200,6 +204,8 @@ def main():
     scenario = 'mission-faults' if args.faults else 'mission' if args.mission else 'characterization'
     if args.faults and not args.mission:
         parser.error('--faults requires --mission')
+    if args.gpu_gui and not args.gui:
+        parser.error('--gpu-gui requires --gui')
     output = args.output or root/'runs'/f'{scenario}-s{args.seed}-{datetime.datetime.now():%Y%m%d-%H%M%S}'
     output.mkdir(parents=True, exist_ok=False)
     print(f'Run: {output}', flush=True)
@@ -223,16 +229,18 @@ def main():
     manifest['ros_distro'] = os.environ.get('ROS_DISTRO')
     manifest['rendering_environment'] = {name: os.environ.get(name) for name in
                                        ['GALLIUM_DRIVER', 'LIBGL_ALWAYS_SOFTWARE', 'LP_NUM_THREADS']}
+    manifest['gui_engine'] = args.gui_engine if args.gui else None
+    manifest['gpu_gui'] = args.gpu_gui
     manifest['external_revisions'] = {
         name: subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=path, text=True).strip()
         for name, path in [('teacher', teacher), ('ardupilot', ardupilot),
                            ('ardupilot_gazebo', Path(os.environ.get('ARDUPILOT_GAZEBO_DIR', str(Path.home()/'ardupilot_gazebo'))))]}
 
-    def start(name, command):
+    def start(name, command, env=None):
         handle = (output/f'{name}.log').open('w')
         handles.append(handle)
         process = subprocess.Popen(command, cwd=output, stdout=handle, stderr=subprocess.STDOUT,
-                                   stdin=subprocess.PIPE, start_new_session=True)
+                                   stdin=subprocess.PIPE, start_new_session=True, env=env)
         processes.append((name, process))
         return process
 
@@ -263,11 +271,27 @@ def main():
         if args.mission:
             start('mission', ['ros2', 'launch', 'lrs_localization', 'mission.launch.py'])
         gz = ['gz', 'sim', '-r', '-v', '3', '--seed', str(args.seed)]
-        if not args.gui:
+        if not args.gui or args.gpu_gui:
             gz.append('-s')
         else:
-            gz += ['--gui-config', str(root/'src/lrs_localization/config/mission_gui.config')]
-        start('gazebo', gz+[str(teacher/'worlds/fei_lrs_gazebo_localization.world')])
+            gz += ['--gui-config', str(root/'src/lrs_localization/config/mission_gui.config'),
+                   '--render-engine-gui', args.gui_engine]
+        server_env = None
+        if args.gpu_gui:
+            server_env = os.environ.copy()
+            server_env.update(LIBGL_ALWAYS_SOFTWARE='1', GALLIUM_DRIVER='llvmpipe')
+            server_env.setdefault('LP_NUM_THREADS', '4')
+        start('gazebo', gz+[str(teacher/'worlds/fei_lrs_gazebo_localization.world')], server_env)
+        if args.gpu_gui:
+            gui_env = os.environ.copy()
+            gui_env.pop('LIBGL_ALWAYS_SOFTWARE', None)
+            gui_env.pop('LP_NUM_THREADS', None)
+            gui_env['GALLIUM_DRIVER'] = 'd3d12'
+            manifest['gui_rendering_environment'] = {name: gui_env.get(name) for name in
+                                                    ['GALLIUM_DRIVER', 'LIBGL_ALWAYS_SOFTWARE', 'LP_NUM_THREADS']}
+            start('gazebo_gui', ['gz', 'sim', '-g', '-v', '3', '--gui-config',
+                                str(root/'src/lrs_localization/config/mission_gui.config'),
+                                '--render-engine-gui', args.gui_engine], gui_env)
         start('sitl', [str(ardupilot/'build/sitl/bin/arducopter'), '-S', '-I0', '--model', 'JSON', '--speedup', '1',
                        '--defaults', f'{ardupilot}/Tools/autotest/default_params/copter.parm,{ardupilot}/Tools/autotest/default_params/gazebo-iris.parm',
                        '--home', '48.15084570555732,17.072729745416016,150,0'])
