@@ -330,8 +330,10 @@ Mení iba zobrazenie, nie svet, šum senzorov alebo riadenie.
 plugin, ROS/Gazebo doménu a jedno vlákno pre malé NumPy matice. Pri iných cestách
 treba v novom termináli zopakovať aj ich exporty z časti 3.
 Na **natívnom Linuxe nenastavuj `GALLIUM_DRIVER=d3d12`**; to je nastavenie pre
-náš Windows/AMD WSL počítač. Pri spúšťaní priamo v jeho Ubuntu termináli ho
-nastav pred experimentom: `export GALLIUM_DRIVER=d3d12`.
+Windows/AMD WSL. Pre priamy GPU beh v našom WSL použi príkaz z časti 2
+s `--gpu-gui --gui-engine ogre`: server a viewer dostanú rozdielne grafické
+prostredia. Samotné globálne nastavenie `GALLIUM_DRIVER=d3d12` nie je tento
+kompatibilný postup.
 
 ### Samostatné meranie senzorov
 
@@ -363,14 +365,24 @@ export ROS_DOMAIN_ID=47
 export GZ_PARTITION=lrs_assignment2
 ```
 
-Pri iných cestách použi svoje exporty z časti 3. V našom WSL pridaj aj
-`export GALLIUM_DRIVER=d3d12`; na natívnom Linuxe ho nepoužívaj.
+Pri iných cestách použi svoje exporty z časti 3. Pre tento ručný postup
+v našom WSL pridaj v každom termináli nasledujúce nastavenie; na natívnom
+Linuxe ho vynechaj:
+
+```bash
+export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe LP_NUM_THREADS=4
+```
+
+Ručný postup tak vo WSL používa CPU zobrazenie. Pre oddelený GPU viewer
+použi automatický postup v časti 2.
 Proces z každého terminálu nechaj bežať a ďalší spusti v novom termináli.
 
 ### Terminál 1 — Gazebo svet
 
 ```bash
-gz sim -r -v 3 --seed 42 "$LRS_URK_DIR/worlds/fei_lrs_gazebo_localization.world"
+gz sim -r -v 3 --seed 42 \
+  --gui-config "$PWD/src/lrs_localization/config/mission_gui.config" \
+  "$LRS_URK_DIR/worlds/fei_lrs_gazebo_localization.world"
 ```
 
 Použi práve lokalizačný svet, nie pôvodný indoor svet z A1. `-r` zapína beh
